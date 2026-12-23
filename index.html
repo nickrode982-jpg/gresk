@@ -6,19 +6,21 @@
 <title>Gresk</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d5eaf">
+<meta name="theme-color" content="#a84a2a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gresk">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:#f5f6f8;--card:#fff;--ink:#1c2228;--mut:#5b6570;--line:#dfe3e8;--acc:#0d5eaf;--acci:#fff;--soft:#e8f0fa;--good:#1d7a3c;--goodbg:#e5f4ea;--bad:#b3261e;--badbg:#fce8e6}
-@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b1f25;--ink:#e3e6ea;--mut:#9aa4ae;--line:#2d333b;--acc:#79adff;--acci:#0b1424;--soft:#1a2a40;--good:#62d18c;--goodbg:#14301f;--bad:#ff8f86;--badbg:#3a1b19}}
+@font-face{font-family:'Noto Serif';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/noto-serif-greek-wght-normal.woff2) format('woff2-variations');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Noto Serif';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/noto-serif-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--bg:#faf5ee;--card:#fffdf9;--ink:#2b211b;--mut:#6b5d52;--line:#e8dccf;--acc:#a84a2a;--acci:#fff;--soft:#f6e4d9;--good:#1d7a3c;--goodbg:#e5f4ea;--bad:#b3261e;--badbg:#fce8e6}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1512;--card:#241d19;--ink:#efe6de;--mut:#b4a596;--line:#3a302a;--acc:#ee9473;--acci:#1f130e;--soft:#3a2720;--good:#62d18c;--goodbg:#14301f;--bad:#ff8f86;--badbg:#3a1b19}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Serif',Georgia,serif;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;min-height:56px;padding:env(safe-area-inset-top) 8px 0;background:var(--acc);color:var(--acci)}
@@ -301,9 +303,10 @@ function quizRoute(spec) {
   const qs = shuffle(src.items.slice()).slice(0, 10).map(it => ({it, toNo: Math.random() < .5}));
   choice({qs, title: `Quiz: ${src.no}`, backHref,
     render({it, toNo}) {
-      let others = shuffle(src.items.filter(o => !clash(o, it)));
-      if (others.length < 3) others = others.concat(shuffle(wide.filter(o => !clash(o, it) && !others.includes(o))));
-      const opts = shuffle([it, ...others.slice(0, 3)]);
+      // Velg distraktorer som ikke kolliderer med svaret eller med hverandre (to like oversettelser).
+      const opts = [it];
+      for (const o of [...shuffle(src.items.slice()), ...shuffle(wide.slice())]) if (opts.length < 4 && !opts.some(x => clash(x, o))) opts.push(o);
+      shuffle(opts);
       return {
         prompt: toNo ? `<div class="say-row">${spk(it.el)}<p class="big" lang="el">${esc(it.el)}</p></div><p class="muted center">Hva betyr dette?</p>` : `<p class="big">${esc(it.no)}</p><p class="muted center">Hva heter dette på gresk?</p>`,
         opts: opts.map(o => toNo ? o.no : o.el), right: opts.indexOf(it),
