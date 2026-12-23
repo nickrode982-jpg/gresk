@@ -24,6 +24,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Serif',
 a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;min-height:56px;padding:env(safe-area-inset-top) 8px 0;background:var(--acc);color:var(--acci)}
+.flag{flex:none;width:30px;height:20px;margin-left:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 .top h1{flex:1;margin:0;font-size:1.15rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
 .icon{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:1.6rem;cursor:pointer;text-decoration:none}
 main{max-width:640px;margin:0 auto;padding:16px 14px 24px}
@@ -91,7 +92,7 @@ input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(-
 <body>
 <header class="top">
 <button id="back" class="icon" aria-label="Tilbake" hidden>‹</button>
-<h1 id="title">Gresk</h1>
+<svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#fff"/><path fill="#0d5eaf" d="M0 0h27v2H0zM0 4h27v2H0zM0 8h27v2H0zM0 12h27v2H0zM0 16h27v2H0zM0 0h10v10H0z"/><path fill="#fff" d="M0 4h10v2H0zM4 0h2v10H4z"/></svg><h1 id="title">Gresk</h1>
 <a class="icon" href="#/innst" aria-label="Innstillinger">⚙︎</a>
 </header>
 <main id="app" tabindex="-1"></main>
