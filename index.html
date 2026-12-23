@@ -81,6 +81,10 @@ p{margin:0 0 10px}
 .set input[type=range]{flex:1}
 .inp{display:block;width:100%;min-height:52px;margin:0 0 10px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:1.2rem}
 .say-row.left{justify-content:flex-start}
+textarea.inp{resize:vertical;font-size:1.05rem;line-height:1.5}
+.btn:disabled{opacity:.45;cursor:default}
+.opt.sel{border-color:var(--acc);background:var(--soft)}
+.read{max-height:40vh;overflow:auto;font-size:1rem}
 input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
 </style>
 </head>
@@ -183,6 +187,7 @@ function home() {
     ${nextU ? btn(`#/gram/${nextU.id}`, `Grammatikk: ${nextU.no}`) : ''}
     ${btn('#/tips', 'Slik lærer du best')}
   </section>
+  <section class="box"><h2>Eksamen</h2><p>Test deg selv med en prøveeksamen og få karakter og alle feilene dine til slutt.</p>${btn('#/eksamen', 'Gjør deg klar til eksamen')}</section>
   <section class="box stats">
     <div><b>${learned(cardItems)}</b><span>ord og fraser øvd</span></div>
     <div><b>${units.filter(passed).length}/${units.length}</b><span>grammatikk&shy;kapitler bestått</span></div>
@@ -285,6 +290,8 @@ function finish(msg, backHref, again) {
 // Flervalg: ord og fraser
 const meanings = s => s.toLowerCase().replace(/\(.*?\)/g, '').split(/[;,/]/).map(x => x.replace(/[!?.«»]/g, '').trim()).filter(Boolean);
 const clash = (a, b) => a.el === b.el || meanings(a.no).some(m => meanings(b.no).includes(m));
+// Svaret + tre distraktorer som ikke kolliderer med svaret eller med hverandre (to like oversettelser).
+const distract = (it, ...pools) => { const opts = [it]; for (const o of pools.flatMap(p => shuffle(p.slice()))) if (opts.length < 4 && !opts.some(x => clash(x, o))) opts.push(o); return shuffle(opts); };
 function choice({qs, title, backHref, render, onDone}) {
   setTitle(title);
   let n = 0, score = 0;
@@ -317,10 +324,7 @@ function quizRoute(spec, listen) {
   const qs = shuffle(src.items.slice()).slice(0, 10).map(it => ({it, toNo: listen || Math.random() < .5}));
   choice({qs, title: `${listen ? 'Lytt' : 'Quiz'}: ${src.no}`, backHref,
     render({it, toNo}) {
-      // Velg distraktorer som ikke kolliderer med svaret eller med hverandre (to like oversettelser).
-      const opts = [it];
-      for (const o of [...shuffle(src.items.slice()), ...shuffle(wide.slice())]) if (opts.length < 4 && !opts.some(x => clash(x, o))) opts.push(o);
-      shuffle(opts);
+      const opts = distract(it, src.items, wide);
       return {
         prompt: listen ? `<div class="say-row">${spk(it.el)}</div><p class="muted center">Lytt. Hva betyr dette? Trykk på høyttaleren for å høre igjen.</p>${'speechSynthesis' in window ? '' : '<p class="muted center">Denne nettleseren kan ikke lese opp tekst.</p>'}`
           : toNo ? `<div class="say-row">${spk(it.el)}<p class="big" lang="el">${esc(it.el)}</p></div><p class="muted center">Hva betyr dette?</p>` : `<p class="big">${esc(it.no)}</p><p class="muted center">Hva heter dette på gresk?</p>`,
@@ -379,6 +383,97 @@ function write(spec) {
     $('#in').focus();
   };
   ask();
+}
+
+// Prøveeksamen: tilfeldige oppgaver fra hele appen, ingen fasit underveis, poeng og feilliste til slutt.
+const pick = (a, n) => shuffle(a.slice()).slice(0, n);
+const karakter = p => p >= 90 ? 6 : p >= 75 ? 5 : p >= 60 ? 4 : p >= 45 ? 3 : p >= 30 ? 2 : 1;
+const SCALE = [[6, '90–100 %'], [5, '75–89 %'], [4, '60–74 %'], [3, '45–59 %'], [2, '30–44 %'], [1, 'under 30 %']];
+const pts = n => String(n).replace('.', ',');
+function buildExam() {
+  const phr = groups.filter(g => !g.text).flatMap(g => g.items), words = topics.flatMap(t => t.items), qs = [];
+  const mc = (sec, it, listen, pool) => { const o = distract(it, pool); return {sec, opts: o.map(x => listen ? x.no : x.el), right: o.indexOf(it), say: listen ? it.el : '',
+    html: listen ? `<div class="say-row">${spk(it.el)}</div><p class="muted center">Lytt. Hva betyr dette?</p>` : `<p class="big">${esc(it.no)}</p><p class="muted center">Hva heter dette på gresk?</p>`,
+    text: listen ? 'Lytt: hva betyr dette?' : `Hva heter «${it.no}» på gresk?`, ans: listen ? it.no : it.el, expl: `${it.el} = ${it.no}${it.note ? ` (${it.note})` : ''}`}; };
+  for (const it of pick(phr, 6)) qs.push(mc('Lytting', it, true, phr));
+  for (const g of pick(groups.filter(g => g.q.length), 2)) for (const x of g.q) {
+    const o = shuffle(x.opts.slice());
+    qs.push({sec: 'Lesing', opts: o, right: o.indexOf(x.r), html: `<div class="box text read" lang="el">${g.items.map(i => `<p>${esc(i.el)}</p>`).join('')}</div><p class="big" lang="el">${esc(x.p)}</p>`,
+      text: `${g.el}: ${x.p}`, ans: x.r, expl: [x.no, x.why].filter(Boolean).join(' ')});
+  }
+  for (const it of pick(words, 6)) qs.push(mc('Ordforråd', it, false, words));
+  for (const x of pick(units.filter(u => u.id !== 'alfabet').flatMap(u => u.q), 8)) {
+    const o = shuffle(x.opts.slice()), gr = GR.test(x.p) && x.p.includes('___');
+    qs.push({sec: 'Grammatikk', opts: o, right: o.indexOf(x.r), html: `<p class="big"${gr ? ' lang="el"' : ''}>${esc(x.p).replace('___', '<span class="blank" aria-label="tomt felt">&nbsp;</span>')}</p>`,
+      text: x.p, ans: x.r, expl: [x.no, x.why].filter(Boolean).join(' – ')});
+  }
+  for (const it of [...pick(words, 3), ...pick(phr, 2)]) qs.push({sec: 'Skriving', answers: it.el.split('/').map(speakable),
+    html: `<p class="big">${esc(it.no)}</p><p class="muted center">Skriv på gresk, med aksent${/^(ο|η|το|οι|τα) /.test(it.el) ? ' og artikkel' : ''}.</p>`,
+    text: `Skriv på gresk: «${it.no}»`, ans: it.el, expl: it.note || ''});
+  return qs;
+}
+function examIntro() {
+  setTitle('Eksamen');
+  const h = S.exam || [];
+  app.innerHTML = `<article class="box lesson"><h2>Gjør deg klar til eksamen</h2><p class="muted" lang="el">Προσομοίωση εξετάσεων</p>
+  <p>Prøveeksamenen tester det samme som kompetansemålene for nivå II: lytte, lese, ordforråd, grammatikk og skrive. Oppgavene trekkes tilfeldig, så hver prøve blir ny.</p>
+  <table><tr><th>Del</th><th>Oppgaver</th></tr><tr><td>1. Lytting</td><td>6</td></tr><tr><td>2. Lesing (to tekster)</td><td>6–8</td></tr><tr><td>3. Ordforråd</td><td>6</td></tr><tr><td>4. Grammatikk</td><td>8</td></tr><tr><td>5. Skriving (stavemåte og aksent)</td><td>5</td></tr><tr><td>6. Skriv en tekst</td><td>du sammenligner selv med et modellsvar</td></tr></table>
+  <p>Hver oppgave gir 1 poeng. I skrivedelen gir et svar der bare aksenten er feil, ½ poeng. Du får ikke vite svaret underveis, akkurat som på en ekte eksamen. Til slutt får du poengsum, en omtrentlig karakter og alle feilene med riktig svar og forklaring.</p>
+  <p class="muted">Ta den uten hjelpemidler, og sett av en halvtime. Til muntlig eksamen kan du øve med «Snakk og presenter» under Fraser. Formatet på den ekte eksamenen kan variere, så sjekk eksamensveiledningen for faget på udir.no.</p></article>
+  ${btn('#/eksamen/start', 'Start prøveeksamen', 'primary')}
+  ${h.length ? `<div class="box"><h2>Tidligere resultater</h2><ul class="words">${h.map(r => `<li><div>${esc(r.d)}</div><b>Karakter ${r.k}</b>&nbsp;(${r.p} %)</li>`).join('')}</ul></div>` : ''}`;
+}
+function examRun() {
+  const qs = buildExam(), secs = [...new Set(qs.map(q => q.sec))], t0 = Date.now();
+  let n = 0;
+  setTitle('Prøveeksamen');
+  const show = () => {
+    if (n === qs.length) return examWrite(qs, t0, secs.length + 1);
+    const q = qs[n];
+    app.innerHTML = `<p class="muted center">Del ${secs.indexOf(q.sec) + 1} av ${secs.length + 1}: ${q.sec} · oppgave ${n + 1} av ${qs.length}</p><div class="card">${q.html}</div>
+    ${q.opts ? `<div class="opts">${q.opts.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="false"${GR.test(o) ? ' lang="el"' : ''}>${esc(o)}</button>`).join('')}</div>`
+      : '<input id="in" class="inp" lang="el" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Svar på gresk">'}
+    <button class="btn primary" id="next" disabled>Neste</button>`;
+    let sel = -1;
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => { app.querySelectorAll('.opt').forEach(x => { x.setAttribute('aria-pressed', x === b); x.classList.toggle('sel', x === b); }); sel = +b.dataset.i; $('#next').disabled = false; });
+    if (!q.opts) { $('#in').oninput = e => { $('#next').disabled = !e.target.value.trim(); }; $('#in').onkeydown = e => { if (e.key === 'Enter' && !$('#next').disabled) $('#next').click(); }; $('#in').focus(); }
+    $('#next').onclick = () => {
+      if (q.opts) { q.given = q.opts[sel]; q.pts = sel === q.right ? 1 : 0; }
+      else {
+        const v = norm($('#in').value); q.given = $('#in').value.trim();
+        q.pts = q.answers.some(a => norm(a) === v) ? 1 : q.answers.some(a => bare(norm(a)) === bare(v)) ? 0.5 : 0;
+        if (q.pts === 0.5) q.expl = `Bare aksenten var feil, så du fikk ½ poeng. ${q.expl}`.trim();
+      }
+      n++; show(); window.scrollTo(0, 0);
+    };
+    if (q.say) say(q.say);
+  };
+  show();
+}
+function examWrite(qs, t0, part) {
+  const t = pick(groups.find(g => g.id === 'snakk-mening').items, 1)[0];
+  app.innerHTML = `<p class="muted center">Del ${part} av ${part}: Skriv en tekst</p><div class="card"><p><b>${esc(t.note)}</b></p><p class="muted">Skriv minst 50 ord på gresk, og begrunn meningen din. Denne delen gir ikke poeng: etterpå sammenligner du selv med et modellsvar.</p></div>
+  <textarea id="tx" class="inp" rows="8" lang="el" spellcheck="false" aria-label="Teksten din"></textarea><p class="muted" id="wc" aria-live="polite">0 ord</p>
+  <button class="btn primary" id="done">Lever og se resultatet</button>`;
+  const count = () => ($('#tx').value.match(/\S+/g) || []).length;
+  $('#tx').oninput = () => { $('#wc').textContent = `${count()} ord`; };
+  $('#done').onclick = () => examResult(qs, t0, t, $('#tx').value.trim(), count());
+}
+function examResult(qs, t0, task, mine, nw) {
+  const max = qs.length, got = qs.reduce((s, q) => s + q.pts, 0), pct = Math.round(got / max * 100), k = karakter(pct), min = Math.max(1, Math.round((Date.now() - t0) / 6e4));
+  S.exam = [{d: new Date().toLocaleDateString('nb-NO'), p: pct, k}, ...(S.exam || [])].slice(0, 10); touch();
+  const secs = [...new Set(qs.map(q => q.sec))], wrong = qs.filter(q => q.pts < 1);
+  setTitle('Resultat');
+  app.innerHTML = `<div class="box center"><h2>Karakter ${k}</h2><p>${pts(got)} av ${max} poeng (${pct} %) · ${min} min</p><p class="muted">Omtrentlig karakter etter skalaen nederst. På den ekte eksamenen setter sensor karakteren.</p></div>
+  <div class="box lesson"><table><tr><th>Del</th><th>Poeng</th></tr>${secs.map(s => { const l = qs.filter(q => q.sec === s); return `<tr><td>${s}</td><td>${pts(l.reduce((a, q) => a + q.pts, 0))} av ${l.length}</td></tr>`; }).join('')}</table></div>
+  <h2 id="feil">${wrong.length ? `Feilene dine (${wrong.length})` : 'Ingen feil!'}</h2>
+  ${wrong.map(q => `<div class="box mistake"><p class="muted">${q.sec}${q.pts ? ' · ½ poeng' : ''}</p><p>${mix(q.text)}</p><p>Ditt svar: <b>${mix(q.given)}</b></p><p>Riktig svar: <b>${mix(q.ans)}</b></p>${q.expl ? `<p class="note">${mix(q.expl)}</p>` : ''}</div>`).join('')}
+  <h2>Skriveoppgaven</h2><div class="box"><p><b>${esc(task.note)}</b></p><p class="muted">Din tekst (${nw} ord):</p><p lang="el">${mine ? esc(mine) : '<i>Du skrev ingen tekst.</i>'}</p><hr>
+  <p class="muted">Modellsvar:</p><div class="say-row left">${spk(task.el)}<p lang="el">${esc(task.el)}</p></div><p class="muted">${esc(task.no)}</p>
+  <p><b>Sjekk teksten din selv:</b></p><ul><li>Har alle ord med mer enn én stavelse aksent?</li><li>Har substantivene riktig artikkel og kasus?</li><li>Har du begrunnet meningen din (γιατί, επειδή, κατά τη γνώμη μου)?</li><li>Har du brukt να + verb der norsk har «å»?</li><li>Har du bundet setningene sammen (αλλά, όμως, επίσης, από την άλλη)?</li><li>Har du skrevet minst 50 ord?</li></ul></div>
+  <div class="box lesson"><h3>Karakterskala (omtrentlig)</h3><table>${SCALE.map(([g, r]) => `<tr><td>${g}</td><td>${r}</td></tr>`).join('')}</table></div>
+  ${btn('#/eksamen', 'Ny prøveeksamen', 'primary')}${btn('#/', 'Til forsiden')}`;
+  window.scrollTo(0, 0);
 }
 
 function tips() {
@@ -440,14 +535,14 @@ function settings() {
   $('#auto').onchange = e => { S.set.auto = e.target.checked; save(); };
   $('#rate').onchange = e => { S.set.rate = +e.target.value; save(); };
   $('#try').onclick = () => say('Καλημέρα! Τι κάνεις;');
-  $('#reset').onclick = () => { if (confirm('Vil du slette all fremgang? Dette kan ikke angres.')) { S.c = {}; S.g = {}; S.streak = {d: 0, n: 0}; save(); location.hash = '#/'; } };
+  $('#reset').onclick = () => { if (confirm('Vil du slette all fremgang? Dette kan ikke angres.')) { S.c = {}; S.g = {}; S.exam = []; S.streak = {d: 0, n: 0}; save(); location.hash = '#/'; } };
   if (has) setTimeout(() => { pickVoice(); $('#vs') && ($('#vs').textContent = voice ? `Gresk stemme: ${voice.name}` : 'Fant ingen gresk stemme på enheten. iPhone: Innstillinger → Tilgjengelighet → Opplest innhold → Stemmer → Gresk. Android: Innstillinger → Tekst til tale → installer gresk.'); }, 400);
 }
 
 const routes = [
   [/^$/, home], [/^ord$/, topicsView], [/^ord\/(.+)$/, topicView], [/^fraser$/, groupsView], [/^fraser\/(.+)$/, groupView],
   [/^gram$/, gramList], [/^gram\/(.+)$/, unitView], [/^ovelse\/(.+)$/, exercise], [/^kort\/(.+)$/, cardsRoute],
-  [/^quiz\/(.+)$/, s => quizRoute(s)], [/^lytt\/(.+)$/, s => quizRoute(s, true)], [/^skriv\/(.+)$/, write], [/^tips$/, tips], [/^repeter$/, () => cards(shuffle(due()).slice(0, 50), 'Repetisjon', '#/')], [/^innst$/, settings],
+  [/^quiz\/(.+)$/, s => quizRoute(s)], [/^lytt\/(.+)$/, s => quizRoute(s, true)], [/^skriv\/(.+)$/, write], [/^tips$/, tips], [/^eksamen$/, examIntro], [/^eksamen\/start$/, examRun], [/^repeter$/, () => cards(shuffle(due()).slice(0, 50), 'Repetisjon', '#/')], [/^innst$/, settings],
 ];
 function route() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -455,7 +550,7 @@ function route() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   const r = routes.find(([re]) => re.test(h));
   r ? r[1](...h.match(r[0]).slice(1)) : notFound();
-  const tab = h.split('/')[0].replace(/^(kort|quiz|lytt|skriv|tips)$/, '').replace('ovelse', groups.some(g => g.id === h.split('/')[1]) ? 'fraser' : 'gram');
+  const tab = h.split('/')[0].replace(/^(kort|quiz|lytt|skriv|tips|eksamen)$/, '').replace('ovelse', groups.some(g => g.id === h.split('/')[1]) ? 'fraser' : 'gram');
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#back').hidden = !h;
   window.scrollTo(0, 0); app.focus({preventScroll: true});

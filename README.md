@@ -7,6 +7,7 @@ It is completely separate from `study-quiz`: its own repo, its own storage (`gre
 - **Grammatikk** – 23 chapters from articles to conditionals, plus Greek compared with Norwegian, with 369 exercises
 - **Fraser** – 20 sets of everyday phrases; 13 reading texts, 5 dialogues and 8 texts on culture, society and history, all with translations and comprehension questions; 3 sets of speaking tasks with model answers
 - **Slik lærer du best** – learning strategies and digital resources
+- **Eksamen** – a mock exam (listening, reading, vocabulary, grammar, writing) with no answers shown until the end, then points, an approximate grade and every mistake with the right answer and an explanation
 - Greek read-aloud uses the phone's own Greek voice
 
 Open the GitHub Pages link on your phone and choose **Add to Home Screen**. It works offline after the first visit.
