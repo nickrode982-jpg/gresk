@@ -77,6 +77,8 @@ const unknown = (list, re, sp, ok) => {
   }
   return out;
 };
+// Et latinsk «o» eller «a» inni et gresk ord ser likt ut, men er feil (og leses feil av talesyntesen).
+for (const [where, s] of greek) for (const w of s.split(/[^\p{L}]+/u)) if (GR.test(w) && LAT.test(w)) fail(where, `blandet gresk og latinsk skrift: ${w}`);
 const badEl = unknown(greek, /[\u0370-\u03FF\u1F00-\u1FFF]+/g, spEl, okEl);
 const badNb = unknown(norsk, /[A-Za-zÆØÅæøåéÉ]+(?:-[A-Za-zÆØÅæøå]+)*/g, spNb, okNb);
 for (const [w, where] of badEl) fail(where, `gresk stavemåte? «${w}»`);

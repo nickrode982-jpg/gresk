@@ -1,5 +1,5 @@
 // Øk VERSION når filene endres, så telefoner henter ny versjon.
-const VERSION = 'gresk-v2';
+const VERSION = 'gresk-v3';
 const SHELL = ['./', 'index.html', 'data-ord.js', 'data-fraser.js', 'data-grammatikk.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'fonts/noto-serif-greek-wght-normal.woff2', 'fonts/noto-serif-latin-wght-normal.woff2'];
 
 // 'reload' hopper over nettleserens egen buffer, som kan holde på gamle filer en stund.

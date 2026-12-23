@@ -132,6 +132,34 @@ window.ORD = [
 κλείνω | å lukke; å slå av; å bestille (bord, rom) | fortid: έκλεισα
 ανάβω | å tenne; å slå på (lys) | fortid: άναψα
 σβήνω | å slukke; å slette | fortid: έσβησα
+η σκούπα | kost; støvsuger |
+σκουπίζω | å feie; å tørke (av) | fortid: σκούπισα
+σφουγγαρίζω | å vaske gulvet | fortid: σφουγγάρισα
+ξεσκονίζω | å tørke støv | fortid: ξεσκόνισα
+σιδερώνω | å stryke (klær) | fortid: σιδέρωσα
+το σίδερο | strykejern |
+στρώνω | å re opp (sengen); å dekke (bordet) | fortid: έστρωσα
+τακτοποιώ | å rydde | fortid: τακτοποίησα
+τα σκουπίδια | søppel |
+ο κάδος | søppeldunk |
+η σκόνη | støv |
+το σαπούνι | såpe |
+το απορρυπαντικό | vaskemiddel |
+το σεντόνι | laken |
+η κουβέρτα | pledd, ullteppe |
+το μαξιλάρι | pute |
+η κουρτίνα | gardin |
+το χαλί | teppe (på gulvet) |
+το συρτάρι | skuff |
+ο διακόπτης | bryter |
+η πρίζα | stikkontakt |
+η κλειδαριά | lås |
+η αυλή | gårdsplass |
+η ταράτσα | takterrasse |
+το υπόγειο | kjeller |
+η αποθήκη | bod; lager |
+ο σπιτονοικοκύρης | utleier, huseier |
+ο ενοικιαστής | leietaker |
 `},
 {id:'mat', no:'Mat og drikke', el:'Φαγητό και ποτό', w:`
 το φαγητό | mat; måltid |
@@ -488,6 +516,19 @@ window.ORD = [
 κατεβαίνω | å gå ned; å gå av (buss, tog) | fortid: κατέβηκα
 μπαίνω | å gå inn; å gå på (buss, tog) | fortid: μπήκα
 βγαίνω | å gå ut | fortid: βγήκα
+το κατάλυμα | overnattingssted |
+ο ξενώνας | gjestehus |
+το δίκλινο | dobbeltrom |
+το μονόκλινο | enkeltrom |
+η θέα | utsikt |
+η ομπρέλα | paraply; parasoll |
+η ξαπλώστρα | solseng |
+το αντηλιακό | solkrem |
+η κρουαζιέρα | cruise |
+το σακίδιο | ryggsekk |
+η ξενάγηση | omvisning |
+η κατασκήνωση | camping |
+η προσγείωση | landing |
 `},
 {id:'natur', no:'Vær og natur', el:'Καιρός και φύση', w:`
 ο καιρός | vær; tid | Δεν έχω καιρό = Jeg har ikke tid.
@@ -911,5 +952,671 @@ window.ORD = [
 σχεδόν | nesten |
 ακριβώς | nøyaktig, akkurat |
 αμέσως | med en gang |
+`},
+{id:'dyr', no:'Dyr', el:'Ζώα', w:`
+το κατοικίδιο | kjæledyr |
+το κουτάβι | valp |
+το γατάκι | kattunge |
+το γουρούνι | gris |
+η κότα | høne |
+ο κόκορας | hane |
+το ποντίκι | mus |
+ο λαγός | hare |
+το φίδι | slange |
+η μέλισσα | bie |
+η μύγα | flue |
+το κουνούπι | mygg |
+η πεταλούδα | sommerfugl |
+η αράχνη | edderkopp |
+το μυρμήγκι | maur |
+ο σκαντζόχοιρος | pinnsvin |
+η αλεπού | rev | flertall: οι αλεπούδες
+ο λύκος | ulv |
+η αρκούδα | bjørn |
+το ελάφι | hjort |
+ο τάρανδος | reinsdyr |
+η φώκια | sel |
+το δελφίνι | delfin |
+η φάλαινα | hval |
+ο γλάρος | måke |
+ο αετός | ørn |
+το περιστέρι | due |
+η χελώνα | skilpadde |
+ο γάιδαρος | esel |
+ο ελέφαντας | elefant |
+το λιοντάρι | løve |
+η μαϊμού | ape | flertall: οι μαϊμούδες
+ταΐζω | å mate, å fôre | fortid: τάισα
+γαβγίζω | å bjeffe | fortid: γάβγισα
+δαγκώνω | å bite | fortid: δάγκωσα
+`},
+{id:'verb2', no:'Flere verb', el:'Περισσότερα ρήματα', w:`
+διαλέγω | å velge | fortid: διάλεξα
+διορθώνω | å rette; å reparere | fortid: διόρθωσα
+κόβω | å skjære; å klippe | fortid: έκοψα
+κουβαλάω | å bære | fortid: κουβάλησα
+λύνω | å løse | fortid: έλυσα
+μαζεύω | å samle; å plukke | fortid: μάζεψα
+μοιράζομαι | å dele (med noen) | fortid: μοιράστηκα
+νικάω | å vinne over; å slå (noen) | fortid: νίκησα
+ονειρεύομαι | å drømme | fortid: ονειρεύτηκα
+προσέχω | å passe på; å være oppmerksom | fortid: πρόσεξα
+σπρώχνω | å skyve; å dytte | fortid: έσπρωξα
+τραβάω | å trekke; å dra | fortid: τράβηξα
+χαμογελάω | å smile | fortid: χαμογέλασα
+χτυπάω | å slå; å banke (på); å ringe (om dørklokke) | fortid: χτύπησα
+ακολουθώ | å følge | fortid: ακολούθησα
+αναρωτιέμαι | å lure på | fortid: αναρωτήθηκα
+απολαμβάνω | å nyte | fortid: απόλαυσα
+δανείζω | å låne ut | fortid: δάνεισα
+δανείζομαι | å låne (av noen) | fortid: δανείστηκα
+εμπιστεύομαι | å stole på | fortid: εμπιστεύτηκα
+κερδίζω | å vinne; å tjene (penger) | fortid: κέρδισα
+μετακομίζω | å flytte (til ny bolig) | fortid: μετακόμισα
+οργανώνω | å organisere | fortid: οργάνωσα
+προτείνω | å foreslå | fortid: πρότεινα
+υπόσχομαι | å love (noe) | fortid: υποσχέθηκα
+φροντίζω | å ta vare på; å sørge for | fortid: φρόντισα
+ζηλεύω | å være sjalu; å misunne | fortid: ζήλεψα
+ντρέπομαι | å skamme seg; å være sjenert | fortid: ντράπηκα
+χτίζω | å bygge | fortid: έχτισα
+αναφέρω | å nevne; å rapportere | fortid: ανέφερα
+ανακαλύπτω | å oppdage | fortid: ανακάλυψα
+αναπτύσσω | å utvikle | fortid: ανέπτυξα
+αποκτάω | å skaffe seg | fortid: απέκτησα
+απαγορεύω | å forby | fortid: απαγόρευσα
+επιτρέπω | å tillate | fortid: επέτρεψα
+αποφεύγω | å unngå | fortid: απέφυγα
+αρνούμαι | å nekte; å avslå | fortid: αρνήθηκα
+αυξάνω | å øke | fortid: αύξησα
+μειώνω | å redusere, å minske | fortid: μείωσα
+βελτιώνω | å forbedre | fortid: βελτίωσα
+γεμίζω | å fylle | fortid: γέμισα
+αδειάζω | å tømme | fortid: άδειασα
+διακόπτω | å avbryte | fortid: διέκοψα
+διαφωνώ | å være uenig | fortid: διαφώνησα
+εκφράζω | å uttrykke | fortid: εξέφρασα
+εξαφανίζομαι | å forsvinne | fortid: εξαφανίστηκα
+εμφανίζομαι | å dukke opp | fortid: εμφανίστηκα
+επηρεάζω | å påvirke | fortid: επηρέασα
+επισκέπτομαι | å besøke | fortid: επισκέφτηκα
+ενδιαφέρομαι | å være interessert (i) | fortid: ενδιαφέρθηκα
+καταφέρνω | å klare (å) | fortid: κατάφερα
+κρύβω | å gjemme | fortid: έκρυψα
+λείπω | å mangle; å være borte | fortid: έλειψα
+μετράω | å telle; å måle | fortid: μέτρησα
+ξοδεύω | å bruke (penger) | fortid: ξόδεψα
+παραπονιέμαι | å klage | fortid: παραπονέθηκα
+παραδέχομαι | å innrømme | fortid: παραδέχτηκα
+πείθω | å overtale | fortid: έπεισα
+προτιμάω | å foretrekke | fortid: προτίμησα
+καλώ | å invitere; å ringe til | fortid: κάλεσα
+σκοπεύω | å ha tenkt (å) | fortid: σκόπευσα
+στηρίζω | å støtte | fortid: στήριξα
+σώζω | å redde | fortid: έσωσα
+τολμάω | å våge | fortid: τόλμησα
+υποθέτω | å anta | fortid: υπέθεσα
+χωράω | å få plass | fortid: χώρεσα
+αναβάλλω | å utsette | fortid: ανέβαλα
+ακυρώνω | å avlyse | fortid: ακύρωσα
+γκρινιάζω | å syte, å mase | fortid: γκρίνιασα
+κινούμαι | å bevege seg | fortid: κινήθηκα
+λερώνω | å skitne til | fortid: λέρωσα
+μεταφράζω | å oversette | fortid: μετέφρασα
+νοιάζομαι | å bry seg (om) | fortid: νοιάστηκα
+παρατάω | å gi opp; å forlate | fortid: παράτησα
+πετυχαίνω | å lykkes; å treffe | fortid: πέτυχα
+στενοχωριέμαι | å bli lei seg | fortid: στενοχωρήθηκα
+τσακώνομαι | å krangle | fortid: τσακώθηκα
+χαιρετάω | å hilse | fortid: χαιρέτησα
+συζητάω | å diskutere | fortid: συζήτησα
+επαναλαμβάνω | å gjenta | fortid: επανέλαβα
+σημειώνω | å notere | fortid: σημείωσα
+εξετάζω | å undersøke | fortid: εξέτασα
+θεραπεύω | å helbrede, å behandle | fortid: θεράπευσα
+γερνάω | å bli gammel | fortid: γέρασα
+`},
+{id:'adjektiv2', no:'Flere adjektiver', el:'Περισσότερα επίθετα', w:`
+ανόητος, -η, -ο | dum, tåpelig |
+πλούσιος, -α, -ο | rik |
+φτωχός, -ή, -ό | fattig |
+θορυβώδης, -ης, -ες | bråkete |
+ασφαλής, -ής, -ές | trygg, sikker |
+επικίνδυνος, -η, -ο | farlig |
+μαλακός, -ή, -ό | myk |
+σκληρός, -ή, -ό | hard |
+υγρός, -ή, -ό | fuktig; flytende |
+στεγνός, -ή, -ό | tørr |
+ώριμος, -η, -ο | moden |
+απαραίτητος, -η, -ο | nødvendig |
+βαρετός, -ή, -ό | kjedelig |
+αγενής, -ής, -ές | uhøflig |
+περήφανος, -η, -ο | stolt |
+τυχερός, -ή, -ό | heldig |
+άτυχος, -η, -ο | uheldig |
+ξένος, -η, -ο | fremmed, utenlandsk | ο ξένος = utlending; gjest
+ντόπιος, -α, -ο | lokal, innfødt |
+παραδοσιακός, -ή, -ό | tradisjonell |
+σύγχρονος, -η, -ο | moderne |
+αρχαίος, -α, -ο | antikk, oldtids- |
+νευρικός, -ή, -ό | nervøs; irritabel |
+ικανοποιημένος, -η, -ο | fornøyd |
+απογοητευμένος, -η, -ο | skuffet |
+ενθουσιασμένος, -η, -ο | begeistret |
+ζωντανός, -ή, -ό | levende |
+νεκρός, -ή, -ό | død |
+υγιής, -ής, -ές | frisk, sunn |
+τέλειος, -α, -ο | perfekt |
+απλός, -ή, -ό | enkel |
+πολύπλοκος, -η, -ο | komplisert |
+συνηθισμένος, -η, -ο | vanlig; vant (til) |
+σπάνιος, -α, -ο | sjelden |
+παρόμοιος, -α, -ο | lignende |
+ακριβής, -ής, -ές | nøyaktig |
+κατάλληλος, -η, -ο | passende, egnet |
+χρήσιμος, -η, -ο | nyttig |
+άχρηστος, -η, -ο | ubrukelig |
+δωρεάν | gratis | bøyes ikke
+δημόσιος, -α, -ο | offentlig |
+ιδιωτικός, -ή, -ό | privat |
+διεθνής, -ής, -ές | internasjonal |
+εθνικός, -ή, -ό | nasjonal |
+πολιτικός, -ή, -ό | politisk | ο πολιτικός = politiker
+οικονομικός, -ή, -ό | økonomisk; rimelig (billig) |
+επίσημος, -η, -ο | offisiell; formell |
+ανεπίσημος, -η, -ο | uformell |
+ειλικρινής, -ής, -ές | ærlig, oppriktig |
+ψεύτικος, -η, -ο | falsk, uekte |
+αληθινός, -ή, -ό | sann, ekte |
+μόνιμος, -η, -ο | fast, permanent |
+προσωρινός, -ή, -ό | midlertidig |
+ξαφνικός, -ή, -ό | plutselig |
+ολόκληρος, -η, -ο | hel |
+τελευταίος, -α, -ο | siste |
+επόμενος, -η, -ο | neste |
+προηγούμενος, -η, -ο | forrige |
+μοναδικός, -ή, -ό | eneste; unik |
+`},
+{id:'adverb', no:'Adverb og uttrykk', el:'Επιρρήματα', w:`
+πια | lenger (etter nektelse) | δεν … πια = ikke lenger
+μόλις | nettopp; så snart |
+φυσικά | selvfølgelig |
+γρήγορα | fort, raskt |
+σιγά | sakte; lavt (stille) | Σιγά σιγά = litt etter litt
+δυνατά | høyt (om lyd) |
+κυρίως | hovedsakelig |
+σπάνια | sjelden |
+κάποτε | en gang (i fortid eller framtid) |
+καμιά φορά | av og til |
+συνέχεια | hele tiden |
+τελικά | til slutt; egentlig (når alt kommer til alt) |
+στην αρχή | i begynnelsen |
+στο τέλος | på slutten |
+εντάξει | greit, ok |
+πραγματικά | virkelig |
+ειλικρινά | ærlig talt |
+κάπου | et sted |
+αλλού | et annet sted |
+αλλιώς | ellers; annerledes |
+ωστόσο | imidlertid |
+επιπλέον | i tillegg |
+εξάλλου | dessuten; forresten |
+τουλάχιστον | i hvert fall; minst |
+περίπου | omtrent |
+μάλιστα | ja (høflig); til og med |
+οπωσδήποτε | absolutt, uansett |
+εντελώς | helt |
+ξανά | igjen |
+επιτέλους | endelig |
+στο μεταξύ | i mellomtiden |
+προηγουμένως | tidligere |
+φέτος | i år |
+καθημερινά | daglig |
+ταυτόχρονα | samtidig |
+ξαφνικά | plutselig |
+κατευθείαν | direkte, rett |
+ευχαρίστως | gjerne, med glede |
+`},
+{id:'samfunn', no:'Samfunn og nyheter', el:'Κοινωνία και ειδήσεις', w:`
+η κοινωνία | samfunn |
+η κυβέρνηση | regjering |
+ο πρωθυπουργός | statsminister |
+ο πρόεδρος | president; leder (av styre) |
+οι εκλογές | valg (politisk) |
+ψηφίζω | å stemme (ved valg) | fortid: ψήφισα
+το κόμμα | parti; komma |
+η δημοκρατία | demokrati; republikk |
+ο νόμος | lov |
+το δικαίωμα | rettighet |
+η υποχρέωση | plikt |
+ο πολίτης | borger, innbygger |
+η είδηση | nyhet | flertall: οι ειδήσεις = nyhetene (på TV)
+το άρθρο | artikkel |
+ο δημοσιογράφος | journalist |
+η οικονομία | økonomi |
+η κρίση | krise |
+η ανεργία | arbeidsledighet |
+ο φόρος | skatt |
+η σύνταξη | pensjon | betyr også «syntaks»
+η υγεία | helse |
+η εκπαίδευση | utdanning |
+ανακυκλώνω | å resirkulere | fortid: ανακύκλωσα
+η κλιματική αλλαγή | klimaendringene |
+η ενέργεια | energi |
+η ειρήνη | fred |
+ο πόλεμος | krig |
+ο πρόσφυγας | flyktning |
+ο μετανάστης | innvandrer; utvandrer |
+η απεργία | streik |
+η διαδήλωση | demonstrasjon |
+το δικαστήριο | domstol |
+ο δήμος | kommune |
+ο δήμαρχος | ordfører |
+η ελευθερία | frihet |
+η ισότητα | likestilling; likhet |
+η διαφθορά | korrupsjon |
+η έρευνα | forskning; undersøkelse |
+ο βουλευτής | parlamentsmedlem |
+η Βουλή | parlamentet |
+ο υπουργός | minister |
+το υπουργείο | departement |
+η αντιπολίτευση | opposisjon |
+ο ψηφοφόρος | velger |
+η ψήφος | stemme (ved valg) |
+η διαμαρτυρία | protest |
+η φτώχεια | fattigdom |
+ο πληθυσμός | befolkning |
+η μειονότητα | minoritet |
+η πλειοψηφία | flertall (de fleste) |
+το έγκλημα | forbrytelse |
+ο κλέφτης | tyv |
+η κλοπή | tyveri |
+η φωτιά | brann; ild |
+ο σεισμός | jordskjelv |
+η πλημμύρα | flom |
+η καταστροφή | katastrofe; ødeleggelse |
+η διαφήμιση | reklame |
+`},
+{id:'helse', no:'Hos legen og på apoteket', el:'Στον γιατρό και στο φαρμακείο', w:`
+ο φαρμακοποιός | farmasøyt |
+το σιρόπι | mikstur; sirup |
+η αλοιφή | salve |
+ο επίδεσμος | bandasje |
+ο πονόδοντος | tannpine |
+ο πονόλαιμος | sår hals |
+ο ασθενής | pasient |
+η εξέταση | undersøkelse (hos lege); prøve |
+η ακτινογραφία | røntgenbilde |
+το εμβόλιο | vaksine |
+η ένεση | sprøyte, injeksjon |
+η πίεση | blodtrykk; press |
+η επέμβαση | inngrep, operasjon |
+τα επείγοντα | akuttmottak, legevakt |
+ο παθολόγος | allmennlege |
+ο παιδίατρος | barnelege |
+η νοσοκόμα | sykepleier | om en mann: ο νοσοκόμος
+ο τραυματισμός | skade |
+σπάω | å knuse; å brekke | fortid: έσπασα
+τραυματίζομαι | å bli skadet | fortid: τραυματίστηκα
+φτερνίζομαι | å nyse | fortid: φτερνίστηκα
+πρήζομαι | å hovne opp | fortid: πρήστηκα
+αναρρώνω | å komme seg (etter sykdom) | fortid: ανάρρωσα
+το θερμόμετρο | termometer |
+η ναυτία | kvalme |
+η διάρροια | diaré |
+η δυσκοιλιότητα | forstoppelse |
+το έγκαυμα | brannsår |
+το κόψιμο | kutt |
+η μελανιά | blåmerke |
+το κάταγμα | benbrudd |
+ο γύψος | gips |
+οι πατερίτσες | krykker |
+η εγκυμοσύνη | graviditet |
+έγκυος | gravid | bøyes ikke
+η κατάθλιψη | depresjon |
+ο ψυχολόγος | psykolog |
+η δίαιτα | diett, slanking |
+οι βιταμίνες | vitaminer |
+το αντιβιοτικό | antibiotika |
+το παυσίπονο | smertestillende (middel) |
+η κλινική | klinikk; privatsykehus |
+το ιατρείο | legekontor |
+η θεραπεία | behandling |
+`},
+{id:'kjokken', no:'Matlaging', el:'Μαγειρική', w:`
+ανακατεύω | å røre (rundt); å blande | fortid: ανακάτεψα
+προσθέτω | å tilsette; å legge til | fortid: πρόσθεσα
+ζεσταίνω | å varme opp | fortid: ζέστανα
+ξεφλουδίζω | å skrelle | fortid: ξεφλούδισα
+τρίβω | å rive (ost, grønnsaker); å gni | fortid: έτριψα
+η κατσαρόλα | kjele, gryte |
+το τηγάνι | stekepanne |
+η κατάψυξη | fryser |
+η ρίγανη | oregano |
+ο βασιλικός | basilikum |
+ο δυόσμος | mynte |
+ο άνηθος | dill |
+ο μαϊντανός | persille |
+η κανέλα | kanel |
+η μαγιά | gjær |
+η πιατέλα | serveringsfat |
+το ελαιόλαδο | olivenolje |
+η μερίδα | porsjon |
+ψιλοκομμένος, -η, -ο | finhakket |
+ωμός, -ή, -ό | rå |
+βραστός, -ή, -ό | kokt |
+ψητός, -ή, -ό | stekt (i ovn), grillet |
+τηγανητός, -ή, -ό | stekt (i panne), fritert |
+ο κιμάς | kjøttdeig |
+οι γαρίδες | reker |
+το καλαμάρι | akkar |
+το χταπόδι | blekksprut (åttearmet) |
+τα ζυμαρικά | pasta |
+οι φακές | linser |
+τα ρεβίθια | kikerter |
+η μελιτζάνα | aubergine |
+το κολοκυθάκι | squash |
+η πιπεριά | paprika |
+το μαρούλι | salat (salathode) |
+το καρότο | gulrot |
+το λάχανο | kål |
+το σπανάκι | spinat |
+τα μανιτάρια | sopp |
+το πεπόνι | melon |
+το σύκο | fiken |
+τα σταφύλια | druer |
+το ροδάκινο | fersken |
+το βερίκοκο | aprikos |
+η φράουλα | jordbær |
+το κεράσι | kirsebær |
+το αχλάδι | pære |
+τα καρύδια | valnøtter |
+τα αμύγδαλα | mandler |
+το παξιμάδι | kavring |
+η πίτα | pai; pitabrød |
+η σοκολάτα | sjokolade |
+το ζαχαροπλαστείο | konditori |
+`},
+{id:'sport', no:'Sport og trening', el:'Αθλητισμός', w:`
+το τένις | tennis |
+το τρέξιμο | løping, jogging |
+η ποδηλασία | sykling |
+το σκι | ski (sporten) | κάνω σκι = å gå på ski
+η ορειβασία | fjellklatring; fjelltur |
+η πεζοπορία | fottur |
+το γήπεδο | bane; stadion |
+η ομάδα | lag; gruppe |
+ο παίκτης | spiller |
+ο προπονητής | trener |
+ο διαιτητής | dommer (i idrett) |
+ο αγώνας | kamp; konkurranse |
+το γκολ | mål (scoring) |
+το σκορ | stilling (poeng) |
+η ισοπαλία | uavgjort |
+η νίκη | seier |
+η ήττα | tap, nederlag |
+το πρωτάθλημα | mesterskap; serie |
+η μπάλα | ball |
+το μετάλλιο | medalje |
+το ρεκόρ | rekord |
+ο φίλαθλος | supporter (i idrett) |
+προπονούμαι | å trene | fortid: προπονήθηκα
+γυμνάζομαι | å mosjonere | fortid: γυμνάστηκα
+σκοράρω | å score | fortid: σκόραρα
+`},
+{id:'yrker', no:'Yrker', el:'Επαγγέλματα', w:`
+ο πιλότος | pilot |
+ο πυροσβέστης | brannmann |
+ο δικαστής | dommer (i retten) |
+ο αρχιτέκτονας | arkitekt |
+ο ηλεκτρολόγος | elektriker |
+ο υδραυλικός | rørlegger |
+ο ξυλουργός | snekker |
+ο αγρότης | bonde |
+ο ψαράς | fisker | flertall: οι ψαράδες
+ο φούρναρης | baker | flertall: οι φουρνάρηδες
+ο χασάπης | slakter | flertall: οι χασάπηδες
+ο κομμωτής | frisør | hunkjønn: η κομμώτρια
+ο ταμίας | kasserer |
+ο ταχυδρόμος | postbud |
+ο επιστήμονας | forsker |
+ο προγραμματιστής | programmerer |
+ο γραμματέας | sekretær | også om kvinner: η γραμματέας
+ο μουσικός | musiker |
+ο ζωγράφος | maler (kunstner) |
+ο φωτογράφος | fotograf |
+ο ιδιοκτήτης | eier |
+ο εργάτης | arbeider |
+ο άνεργος | arbeidsledig (person) |
+ο κτηνίατρος | veterinær |
+ο στρατιώτης | soldat |
+ο ιερέας | prest |
+ο τεχνικός | tekniker |
+ο μεταφραστής | oversetter |
+ο διερμηνέας | tolk |
+ο σχεδιαστής | designer |
+ο οικονομολόγος | økonom |
+η καθαρίστρια | rengjøringsassistent |
+ο φύλακας | vakt |
+ο ναυτικός | sjømann |
+ο ξεναγός | omviser, turistguide |
+ο επιχειρηματίας | forretningsmann; næringsdrivende |
+ο εθελοντής | frivillig |
+ο ασκούμενος | praktikant |
+`},
+{id:'skole', no:'Skole og studier', el:'Σχολείο και σπουδές', w:`
+ο παιδικός σταθμός | barnehage |
+το νηπιαγωγείο | førskole (for 4–6-åringer) |
+το δημοτικό | barneskole |
+το γυμνάσιο | ungdomsskole |
+το λύκειο | videregående skole |
+η τάξη | klasse; klasserom; orden |
+η άσκηση | øvelse; oppgave |
+το πτυχίο | universitetsgrad, bachelorgrad |
+το μεταπτυχιακό | mastergrad |
+το λεξικό | ordbok |
+η γόμα | viskelær |
+ο χάρακας | linjal |
+ο πίνακας | tavle; maleri; tabell |
+τα μαθηματικά | matematikk |
+η ιστορία | historie |
+η γεωγραφία | geografi |
+η φυσική | fysikk |
+η χημεία | kjemi |
+η βιολογία | biologi |
+η λογοτεχνία | litteratur |
+περνάω | å passere; å bestå (eksamen); å tilbringe (tid) | fortid: πέρασα
+αποτυγχάνω | å mislykkes; å stryke | fortid: απέτυχα
+αντιγράφω | å kopiere; å skrive av; å jukse | fortid: αντέγραψα
+το διάλειμμα | friminutt; pause |
+το θρανίο | pult |
+η αίθουσα | sal; klasserom |
+το εξάμηνο | semester |
+η διάλεξη | forelesning |
+η υποτροφία | stipend |
+η εστία | studenthjem |
+το πρόγραμμα | timeplan; program |
+η ορθογραφία | rettskriving |
+η γραμματική | grammatikk |
+η μετάφραση | oversettelse |
+η προφορά | uttale |
+η τελεία | punktum |
+το ερωτηματικό | spørsmålstegn | på gresk skrives det ;
+ο τόνος | aksent (viser hvor trykket ligger); tonn |
+ο διαγωνισμός | konkurranse; opptaksprøve |
+η απουσία | fravær |
+η επανάληψη | repetisjon |
+οι σημειώσεις | notater |
+`},
+{id:'offentlig', no:'Bank, post og offentlige kontorer', el:'Τράπεζα, ταχυδρομείο, υπηρεσίες', w:`
+το νόμισμα | mynt; valuta |
+το χαρτονόμισμα | seddel |
+η μεταφορά | overføring; transport |
+το δάνειο | lån |
+ο τόκος | rente |
+η προμήθεια | gebyr; provisjon |
+καταθέτω | å sette inn (penger) | fortid: κατέθεσα
+η αίτηση | søknad |
+η υπογραφή | underskrift |
+υπογράφω | å skrive under | fortid: υπέγραψα
+συμπληρώνω | å fylle ut | fortid: συμπλήρωσα
+το έντυπο | skjema |
+η άδεια | tillatelse; permisjon | άδεια οδήγησης = førerkort
+η ουρά | kø; hale |
+η προθεσμία | frist |
+η βεβαίωση | attest, bekreftelse |
+η πρεσβεία | ambassade |
+το υπόλοιπο | saldo; resten |
+η πιστωτική κάρτα | kredittkort |
+ο ταχυδρομικός κώδικας | postnummer |
+η εφορία | skattekontoret |
+η υπηρεσία | tjeneste; etat |
+το γκισέ | skranke, luke |
+το συμβόλαιο | kontrakt |
+το πιστοποιητικό | sertifikat |
+η δήλωση | erklæring | φορολογική δήλωση = selvangivelse
+η άδεια παραμονής | oppholdstillatelse |
+η σφραγίδα | stempel |
+το αντίγραφο | kopi |
+`},
+{id:'kultur', no:'Kultur og underholdning', el:'Πολιτισμός και ψυχαγωγία', w:`
+το άγαλμα | statue |
+η τέχνη | kunst |
+ο καλλιτέχνης | kunstner |
+ο τραγουδιστής | sanger |
+η κιθάρα | gitar |
+το πιάνο | piano |
+το μπουζούκι | bouzouki |
+το μυθιστόρημα | roman |
+το ποίημα | dikt |
+ο ποιητής | dikter, poet |
+η σειρά | serie; rekkefølge; tur | Είναι η σειρά σου. = Det er din tur.
+το ντοκιμαντέρ | dokumentar |
+οι υπότιτλοι | undertekster |
+η πρεμιέρα | premiere |
+το χειροκρότημα | applaus |
+χειροκροτώ | å klappe, å applaudere | fortid: χειροκρότησα
+ο σκηνοθέτης | regissør |
+η σκηνή | scene; telt |
+το κοινό | publikum |
+η όπερα | opera |
+η ορχήστρα | orkester |
+το φεστιβάλ | festival |
+ο θεατής | tilskuer |
+ο ρόλος | rolle |
+ο αρχαιολογικός χώρος | arkeologisk område |
+ο ναός | tempel; kirke |
+το μοναστήρι | kloster |
+ο πολιτισμός | kultur; sivilisasjon |
+ο χορευτής | danser |
+η ζωγραφική | malerkunst |
+η γλυπτική | skulptur (kunstformen) |
+η αρχιτεκτονική | arkitektur |
+ο εκδότης | forlegger |
+η έκδοση | utgave |
+η κριτική | kritikk, anmeldelse |
+`},
+{id:'livslop', no:'Relasjoner og livsløp', el:'Σχέσεις και ζωή', w:`
+η σχέση | forhold |
+ο σύντροφος | partner, samboer | også om kvinner: η σύντροφος
+ο αρραβώνας | forlovelse |
+αρραβωνιάζομαι | å forlove seg | fortid: αρραβωνιάστηκα
+χωρίζω | å skille lag; å slå opp; å skille seg | fortid: χώρισα
+το διαζύγιο | skilsmisse |
+ανύπαντρος, -η, -ο | ugift |
+η γέννηση | fødsel |
+η εφηβεία | ungdomstid, pubertet |
+ο έφηβος | tenåring |
+ο ενήλικας | voksen (person) |
+τα γηρατειά | alderdom |
+ο θάνατος | død (substantiv) |
+η κηδεία | begravelse |
+ερωτεύομαι | å forelske seg | fortid: ερωτεύτηκα
+το φιλί | kyss |
+φιλάω | å kysse | fortid: φίλησα
+αγκαλιάζω | å klemme | fortid: αγκάλιασα
+η αγκαλιά | klem; fang |
+ο γνωστός | bekjent |
+μαλώνω | å krangle; å kjefte på | fortid: μάλωσα
+συγχωρώ | å tilgi | fortid: συγχώρεσα
+ο κουμπάρος | forlover; gudfar | hunkjønn: η κουμπάρα
+ο νονός | gudfar |
+η νονά | gudmor |
+η βέρα | giftering |
+η χήρα | enke | om en mann: ο χήρος
+ο γαμπρός | brudgom; svigersønn |
+η νύφη | brud; svigerdatter |
+ο κουνιάδος | svoger |
+η κουνιάδα | svigerinne |
+η φιλία | vennskap |
+η ζήλια | sjalusi |
+ο χωρισμός | brudd; separasjon |
+η γνωριμία | bekjentskap |
+`},
+{id:'abstrakt', no:'Ideer og meninger', el:'Ιδέες και απόψεις', w:`
+η γνώμη | mening (det man mener) |
+η άποψη | synspunkt |
+η ιδέα | idé |
+το πρόβλημα | problem |
+η λύση | løsning |
+ο λόγος | grunn; tale |
+η αιτία | årsak |
+το αποτέλεσμα | resultat |
+η απόφαση | beslutning |
+η επιλογή | valg (mulighet å velge) |
+η δυνατότητα | mulighet |
+η ευκαιρία | sjanse, anledning |
+ο στόχος | mål (målsetting) |
+το σχέδιο | plan; tegning |
+η εμπειρία | erfaring |
+η γνώση | kunnskap |
+η αλήθεια | sannhet |
+το ψέμα | løgn |
+η διαφορά | forskjell |
+η ομοιότητα | likhet |
+το παράδειγμα | eksempel |
+η συζήτηση | diskusjon, samtale |
+η συμφωνία | avtale; enighet |
+η διαφωνία | uenighet |
+η σημασία | betydning |
+το νόημα | mening (innhold, poeng) | Δεν έχει νόημα. = Det gir ingen mening.
+η ευθύνη | ansvar |
+η προσπάθεια | forsøk, innsats |
+η πρόοδος | fremgang |
+η αλλαγή | forandring |
+η κατάσταση | situasjon |
+το θέμα | tema; sak |
+η εμπιστοσύνη | tillit |
+ο σεβασμός | respekt |
+η υπομονή | tålmodighet |
+η τύχη | flaks; skjebne |
+το όνειρο | drøm |
+η αρχή | begynnelse; prinsipp |
+το τέλος | slutt |
+η συνέπεια | konsekvens |
+το πλεονέκτημα | fordel |
+το μειονέκτημα | ulempe |
+ο κίνδυνος | fare |
+η ποιότητα | kvalitet |
+η ποσότητα | mengde |
+το μέρος | sted; del |
+το κομμάτι | stykke, bit |
+το σύνολο | helhet; total |
+η πλευρά | side |
+η αμφιβολία | tvil |
+η έκπληξη | overraskelse |
+η εντύπωση | inntrykk |
+η φαντασία | fantasi |
+η μνήμη | hukommelse |
+η ανάμνηση | minne (om noe) |
+η συνήθεια | vane |
+ο τρόπος | måte |
+η μέθοδος | metode |
+το σύστημα | system |
+ο κανόνας | regel |
+η εξαίρεση | unntak |
+η προτεραιότητα | prioritet |
+το ενδιαφέρον | interesse |
+η περιέργεια | nysgjerrighet |
 `}
 ];

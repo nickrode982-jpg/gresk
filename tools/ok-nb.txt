@@ -63,3 +63,9 @@ hvis-leddet
 Gerundium
 gerundium
 verbform
+poeng
+bachelorgrad
+mislykkes
+poet
+samboer
+kikerter
