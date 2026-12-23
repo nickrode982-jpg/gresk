@@ -1,0 +1,11 @@
+{
+  "name": "gresk",
+  "private": true,
+  "description": "Lær gresk A2–B1 – app for norsktalende",
+  "scripts": { "test": "node tools/check.mjs" },
+  "devDependencies": {
+    "dictionary-el": "^4.0.0",
+    "dictionary-nb": "^3.0.0",
+    "nspell": "^2.1.5"
+  }
+}

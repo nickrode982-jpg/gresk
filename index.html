@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gresk</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d5eaf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gresk">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f8;--card:#fff;--ink:#1c2228;--mut:#5b6570;--line:#dfe3e8;--acc:#0d5eaf;--acci:#fff;--soft:#e8f0fa;--good:#1d7a3c;--goodbg:#e5f4ea;--bad:#b3261e;--badbg:#fce8e6}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b1f25;--ink:#e3e6ea;--mut:#9aa4ae;--line:#2d333b;--acc:#79adff;--acci:#0b1424;--soft:#1a2a40;--good:#62d18c;--goodbg:#14301f;--bad:#ff8f86;--badbg:#3a1b19}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;min-height:56px;padding:env(safe-area-inset-top) 8px 0;background:var(--acc);color:var(--acci)}
+.top h1{flex:1;margin:0;font-size:1.15rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+.icon{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:1.6rem;cursor:pointer;text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:16px 14px 24px}
+main:focus{outline:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{flex:1;display:grid;place-items:center;min-height:56px;color:var(--mut);text-decoration:none;font-size:.82rem;font-weight:600}
+.tabs a[aria-current]{color:var(--acc);box-shadow:inset 0 3px var(--acc)}
+h2{font-size:1.1rem;margin:0 0 8px}
+h3{font-size:1rem;margin:18px 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--mut)}
+.center{text-align:center}
+.box,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:0 0 10px;padding:10px 16px;border:1.5px solid var(--acc);border-radius:12px;background:var(--card);color:var(--acc);font:inherit;font-weight:650;text-align:center;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--acc);color:var(--acci)}
+.btn.good{border-color:var(--good);background:var(--good);color:var(--card)}
+.btn.bad{border-color:var(--bad);background:var(--card);color:var(--bad)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.hero{padding:6px 2px 14px}.hero .greet{display:flex;align-items:center;gap:8px;font-size:1.6rem;font-weight:700;margin:0}
+.stats{display:flex;text-align:center}.stats div{flex:1}.stats b{display:block;font-size:1.4rem}.stats span{font-size:.8rem;color:var(--mut)}
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+.li>span:first-child{flex:1;min-width:0}.li b{display:block}.li small{color:var(--mut)}
+.prog{width:56px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;flex:none}.prog i{display:block;height:100%;background:var(--acc)}
+.tag{flex:none;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--acc)}
+.words{list-style:none;margin:0;padding:0}
+.words li{display:flex;gap:8px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+.words li>div{flex:1;min-width:0}
+.el{display:block;font-weight:650;font-size:1.08rem}
+.no{display:block}
+.note{display:block;color:var(--mut);font-size:.9rem}
+.dot{flex:none;width:10px;height:10px;margin-top:12px;border-radius:50%;background:var(--line)}.dot.on{background:var(--good)}
+.spk{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:var(--acc);cursor:pointer}
+.say-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.big{font-size:1.45rem;font-weight:650;text-align:center;margin:6px 0;overflow-wrap:anywhere}
+.card hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.card .note{text-align:center}
+.opts{display:grid;gap:10px;margin-bottom:12px}
+.opt{min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.fb{border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.fb.ok{background:var(--goodbg)}.fb.no{background:var(--badbg)}
+.fb .say-row{justify-content:flex-start}
+.blank{display:inline-block;min-width:3em;border-bottom:2px solid var(--acc)}
+.lesson table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:.95rem}
+.lesson th,.lesson td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.lesson th{background:var(--soft)}
+.lesson ul{padding-left:20px}
+.text p{margin:0 0 12px}
+.sent{display:inline;padding:2px 0;border:0;background:none;color:inherit;font:inherit;font-size:1.1rem;text-align:left;cursor:pointer;text-decoration:underline dotted var(--mut);text-underline-offset:4px}
+.tr{display:block;color:var(--mut)}
+.set label{display:flex;align-items:center;gap:10px;min-height:44px}
+.set input[type=range]{flex:1}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+</style>
+</head>
+<body>
+<header class="top">
+<button id="back" class="icon" aria-label="Tilbake" hidden>‹</button>
+<h1 id="title">Gresk</h1>
+<a class="icon" href="#/innst" aria-label="Innstillinger">⚙︎</a>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabs" aria-label="Hovedmeny">
+<a href="#/" data-tab="">Hjem</a><a href="#/ord" data-tab="ord">Ord</a><a href="#/gram" data-tab="gram">Grammatikk</a><a href="#/fraser" data-tab="fraser">Fraser</a>
+</nav>
+<script src="data-ord.js"></script>
+<script src="data-fraser.js"></script>
+<script src="data-grammatikk.js"></script>
+<script>
+'use strict';
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller; // last inn ny versjon når en oppdatering tar over, men ikke ved første besøk
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) location.reload(); });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const rows = s => s.split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split('|').map(c => c.trim()));
+const GR = /[\u0370-\u03FF\u1F00-\u1FFF]/;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Innhold
+const items = (t, p) => rows(t.w).map(([el, no, note]) => ({k: p + el, el, no, note}));
+const topics = ORD.map(t => ({...t, items: items(t, 'v:')}));
+const groups = FRASER.map(g => ({...g, items: items(g, 'p:')}));
+const units = GRAM.map(u => ({...u, ex: rows(u.ex || ''), q: rows(u.q).map(([p, r, w, no, why]) => ({p, r, opts: [r, ...w.split(';').map(s => s.trim())], no, why}))}));
+const cardItems = [...topics, ...groups.filter(g => !g.text)].flatMap(t => t.items);
+
+// Lagring: egen nøkkel, så appen ikke deler data med andre sider på samme domene.
+const KEY = 'gresk:v1';
+const S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+S.c = S.c || {}; S.g = S.g || {}; S.streak = S.streak || {d: 0, n: 0};
+S.set = Object.assign({dir: 'el', auto: true, rate: 0.85}, S.set);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const touch = () => { const t = today(); if (S.streak.d !== t) { S.streak.n = S.streak.d === t - 1 ? S.streak.n + 1 : 1; S.streak.d = t; } save(); };
+
+// Repetisjon med økende mellomrom (Leitner-bokser): riktig → neste boks, feil → tilbake til start.
+const DAYS = [0, 1, 3, 7, 14, 30, 60];
+const grade = (k, ok) => {
+  const c = S.c[k] || {b: 0};
+  c.b = ok ? Math.min(c.b + 1, DAYS.length - 1) : 0;
+  c.d = today() + DAYS[c.b];
+  S.c[k] = c; touch();
+};
+const due = () => cardItems.filter(i => S.c[i.k] && S.c[i.k].d <= today());
+const learned = list => list.filter(i => S.c[i.k] && S.c[i.k].b >= 1).length;
+const passed = u => (S.g[u.id] || 0) >= Math.ceil(u.q.length * 0.8);
+
+// Opplesning med enhetens greske stemme
+let voice = null;
+const pickVoice = () => { voice = speechSynthesis.getVoices().find(v => /^el([-_]|$)/i.test(v.lang)) || null; };
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const speakable = t => t.replace(/\(.*?\)/g, '').split(/,\s*-/)[0].replace(/\s*\/\s*/g, ', ').replace(/___/g, '').trim();
+function say(t) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(speakable(t));
+  u.lang = 'el-GR'; u.rate = S.set.rate; if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+const ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const spk = t => `<button class="spk" data-say="${esc(t)}" aria-label="Lytt til ${esc(speakable(t))}">${ICON}</button>`;
+const mix = s => esc(s).replace(/[\u0370-\u03FF\u1F00-\u1FFF][\u0370-\u03FF\u1F00-\u1FFF\s,.;'’-]*/g, m => `<span lang="el">${m}</span>`);
+app.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); });
+
+// Visninger
+let onKey = null;
+document.addEventListener('keydown', e => { if (onKey && !e.metaKey && !e.ctrlKey && !e.altKey) onKey(e); });
+const setTitle = t => { $('#title').textContent = t; document.title = t === 'Gresk' ? 'Gresk' : `${t} · Gresk`; };
+const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${esc(text)}</a>`;
+const notFound = () => { setTitle('Fant ikke siden'); app.innerHTML = `<div class="box"><p>Denne siden finnes ikke.</p>${btn('#/', 'Til forsiden', 'primary')}</div>`; };
+const listItem = (href, title, sub, list, extra = '') => {
+  const n = list.length, l = learned(list);
+  return `<li><a class="li" href="${href}"><span><b>${esc(title)}</b><small lang="el">${esc(sub)}</small></span>${extra}<span class="prog" role="img" aria-label="${l} av ${n} øvd"><i style="width:${n ? l / n * 100 : 0}%"></i></span></a></li>`;
+};
+const wordRow = i => `<li>${spk(i.el)}<div><span class="el" lang="el">${esc(i.el)}</span><span class="no">${esc(i.no)}</span>${i.note ? `<small class="note">${mix(i.note)}</small>` : ''}</div><span class="dot${S.c[i.k] && S.c[i.k].b >= 1 ? ' on' : ''}" title="${S.c[i.k] ? 'Øvd' : 'Ikke øvd ennå'}"></span></li>`;
+
+function home() {
+  setTitle('Gresk');
+  const d = due().length, h = new Date().getHours();
+  const nextT = topics.find(t => t.items.some(i => !S.c[i.k]));
+  const nextU = units.find(u => !passed(u));
+  const greet = h < 12 ? ['Καλημέρα!', 'God morgen!'] : ['Καλησπέρα!', 'God ettermiddag! / God kveld!'];
+  app.innerHTML = `
+  <section class="hero"><p class="greet"><span lang="el">${greet[0]}</span>${spk(greet[0])}</p><p class="muted">${greet[1]}</p></section>
+  <section class="box"><h2>I dag</h2>
+    <p>${d ? `${d} kort venter på repetisjon.` : 'Ingen kort å repetere akkurat nå.'}</p>
+    ${d ? btn('#/repeter', 'Repeter nå', 'primary') : ''}
+    ${nextT ? btn(`#/kort/ny:${nextT.id}`, `Lær nye ord: ${nextT.no}`, d ? '' : 'primary') : ''}
+    ${nextU ? btn(`#/gram/${nextU.id}`, `Grammatikk: ${nextU.no}`) : ''}
+  </section>
+  <section class="box stats">
+    <div><b>${learned(cardItems)}</b><span>ord og fraser øvd</span></div>
+    <div><b>${units.filter(passed).length}/${units.length}</b><span>grammatikk&shy;kapitler bestått</span></div>
+    <div><b>${S.streak.d >= today() - 1 ? S.streak.n : 0}</b><span>dager på rad</span></div>
+  </section>`;
+}
+
+function topicsView() {
+  setTitle('Ord');
+  app.innerHTML = `<p class="muted">${cardItems.length - groups.filter(g => !g.text).reduce((n, g) => n + g.items.length, 0)} ord i ${topics.length} temaer. Den grønne streken viser hvor mange du har øvd på.</p>
+  <ul class="list">${topics.map(t => listItem(`#/ord/${t.id}`, t.no, t.el, t.items)).join('')}</ul>`;
+}
+
+function deck(src, kind) {
+  const unseen = src.items.filter(i => !S.c[i.k]).length;
+  return `${unseen ? btn(`#/kort/ny:${src.id}`, `Lær nye (${Math.min(10, unseen)})`, 'primary') : ''}
+    <div class="row">${btn(`#/kort/alle:${src.id}`, 'Øv på alle')}${btn(`#/quiz/${kind}:${src.id}`, 'Quiz')}</div>
+    <ul class="words">${src.items.map(wordRow).join('')}</ul>`;
+}
+function topicView(id) {
+  const t = topics.find(x => x.id === id); if (!t) return notFound();
+  setTitle(t.no);
+  app.innerHTML = deck(t, 'ord');
+}
+
+function groupsView() {
+  setTitle('Fraser og tekster');
+  const ph = groups.filter(g => !g.text), tx = groups.filter(g => g.text);
+  app.innerHTML = `<h2>Fraser til hverdagen</h2><ul class="list">${ph.map(g => listItem(`#/fraser/${g.id}`, g.no, g.el, g.items)).join('')}</ul>
+  <h2>Lesetekster</h2><ul class="list">${tx.map(g => `<li><a class="li" href="#/fraser/${g.id}"><span><b>${esc(g.no.replace('Lesetekst: ', ''))}</b><small lang="el">${esc(g.el)}</small></span></a></li>`).join('')}</ul>`;
+}
+function groupView(id) {
+  const g = groups.find(x => x.id === id); if (!g) return notFound();
+  setTitle(g.text ? g.el : g.no);
+  if (!g.text) { app.innerHTML = deck(g, 'fraser'); return; }
+  app.innerHTML = `<p class="muted">${esc(g.no)}. Trykk på en setning for å høre den og se oversettelsen.</p>
+  <div class="row"><button class="btn" id="all" aria-pressed="false">Vis oversettelse</button><button class="btn" id="read">Les høyt</button></div>
+  <div class="box text">${g.items.map(i => `<p><button class="sent" lang="el" aria-expanded="false">${esc(i.el)}</button><span class="tr" hidden>${esc(i.no)}${i.note ? ` (${esc(i.note)})` : ''}</span></p>`).join('')}</div>`;
+  const show = (b, on) => { b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; };
+  app.querySelectorAll('.sent').forEach(b => b.onclick = () => { show(b, b.getAttribute('aria-expanded') !== 'true'); say(b.textContent); });
+  $('#all').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Skjul oversettelse' : 'Vis oversettelse'; app.querySelectorAll('.sent').forEach(b => show(b, on)); };
+  $('#read').onclick = () => say(g.items.map(i => i.el).join(' '));
+}
+
+function gramList() {
+  setTitle('Grammatikk');
+  app.innerHTML = `<p class="muted">Forklaringer på norsk med øvelser. Et kapittel er bestått når du har minst 80 % riktig.</p>
+  <ul class="list">${units.map(u => `<li><a class="li" href="#/gram/${u.id}"><span><b>${esc(u.no)}</b><small lang="el">${esc(u.el)}</small></span>${passed(u) ? '<span class="tag" style="background:var(--goodbg);color:var(--good)">✓ bestått</span>' : ''}<span class="tag">${u.lvl}</span></a></li>`).join('')}</ul>`;
+}
+function unitView(id) {
+  const u = units.find(x => x.id === id); if (!u) return notFound();
+  setTitle(u.no);
+  const best = S.g[u.id];
+  app.innerHTML = `<article class="box lesson">${u.html}</article>
+  ${u.ex.length ? `<h2>Eksempler</h2><ul class="words">${u.ex.map(([el, no]) => wordRow({k: '', el, no})).join('')}</ul><p></p>` : ''}
+  ${best != null ? `<p class="muted">Beste resultat: ${best} av ${u.q.length}.</p>` : ''}
+  ${btn(`#/ovelse/${u.id}`, `Øv: ${u.q.length} oppgaver`, 'primary')}`;
+  app.querySelectorAll('.dot').forEach(d => d.remove());
+}
+
+// Kort (selvvurdering)
+function cards(list, title, backHref) {
+  setTitle(title);
+  if (!list.length) { app.innerHTML = `<div class="box"><p>Ingen kort her akkurat nå.</p>${btn(backHref, 'Tilbake', 'primary')}</div>`; return; }
+  const q = shuffle(list.slice()), total = q.length, missed = new Set();
+  let right = 0;
+  const next = () => {
+    if (!q.length) return finish(`Du kunne ${right} av ${total} på første forsøk.`, backHref, () => cards(list, title, backHref));
+    const it = q[0], dir = S.set.dir === 'mix' ? (Math.random() < .5 ? 'el' : 'no') : S.set.dir;
+    const elH = `<div class="say-row">${spk(it.el)}<p class="big" lang="el">${esc(it.el)}</p></div>`, noH = `<p class="big">${esc(it.no)}</p>`;
+    app.innerHTML = `<p class="muted center">${q.length} kort igjen</p>
+    <div class="card">${dir === 'el' ? elH : noH}<div id="ans" hidden><hr>${dir === 'el' ? noH : elH}${it.note ? `<p class="note">${mix(it.note)}</p>` : ''}</div></div>
+    <button class="btn primary" id="flip">Vis svar</button>
+    <div class="row" id="rate" hidden><button class="btn bad" id="no">Kunne ikke</button><button class="btn good" id="yes">Kunne</button></div>`;
+    if (dir === 'el' && S.set.auto) say(it.el);
+    const flip = () => { if (!$('#ans').hidden) return; $('#ans').hidden = false; $('#flip').hidden = true; $('#rate').hidden = false; $('#yes').focus(); if (dir === 'no' && S.set.auto) say(it.el); };
+    const rate = ok => { grade(it.k, ok); q.shift(); if (ok) { if (!missed.has(it.k)) right++; } else { missed.add(it.k); q.push(it); } next(); };
+    $('#flip').onclick = flip; $('#yes').onclick = () => rate(true); $('#no').onclick = () => rate(false);
+    onKey = e => { if (e.key === ' ' || e.key === 'Enter') { if ($('#ans').hidden) { e.preventDefault(); flip(); } } else if (!$('#ans').hidden && e.key === '1') rate(false); else if (!$('#ans').hidden && e.key === '2') rate(true); };
+    $('#flip').focus();
+  };
+  next();
+}
+function finish(msg, backHref, again) {
+  onKey = null;
+  app.innerHTML = `<div class="box center"><h2>Ferdig!</h2><p>${esc(msg)}</p></div>${btn(backHref, 'Tilbake', 'primary')}<button class="btn" id="again">Én runde til</button>`;
+  $('#again').onclick = again;
+}
+
+// Flervalg: ord og fraser
+const meanings = s => s.toLowerCase().replace(/\(.*?\)/g, '').split(/[;,/]/).map(x => x.replace(/[!?.«»]/g, '').trim()).filter(Boolean);
+const clash = (a, b) => a.el === b.el || meanings(a.no).some(m => meanings(b.no).includes(m));
+function choice({qs, title, backHref, render, onDone}) {
+  setTitle(title);
+  let n = 0, score = 0;
+  const ask = () => {
+    if (n === qs.length) return onDone(score);
+    const r = render(qs[n]);
+    app.innerHTML = `<p class="muted center">${n + 1} av ${qs.length}</p><div class="card">${r.prompt}</div>
+    <div class="opts">${r.opts.map((o, i) => `<button class="opt" data-i="${i}"${GR.test(o) ? ' lang="el"' : ''}>${esc(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+    const bs = [...app.querySelectorAll('.opt')];
+    const pick = i => {
+      if (bs[0].disabled) return;
+      const ok = i === r.right; if (ok) score++;
+      bs.forEach((b, j) => { b.disabled = true; if (j === r.right) b.classList.add('right'); });
+      if (!ok) bs[i].classList.add('wrong');
+      touch();
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><p><b>${ok ? 'Riktig!' : 'Ikke helt.'}</b></p>${r.feedback}</div><button class="btn primary" id="next">${n + 1 < qs.length ? 'Neste' : 'Se resultat'}</button>`;
+      if (r.speak && S.set.auto) say(r.speak);
+      $('#next').onclick = () => { n++; ask(); }; $('#next').focus();
+    };
+    bs.forEach((b, i) => b.onclick = () => pick(i));
+    onKey = e => { const k = +e.key; if (k >= 1 && k <= bs.length) pick(k - 1); };
+    if (r.say0 && S.set.auto) say(r.say0);
+  };
+  ask();
+}
+function quizRoute(spec) {
+  const [kind, id] = spec.split(':'), all = kind === 'ord' ? topics : groups.filter(g => !g.text), src = all.find(t => t.id === id);
+  if (!src) return notFound();
+  const backHref = `#/${kind}/${id}`, wide = all.flatMap(t => t.items);
+  const qs = shuffle(src.items.slice()).slice(0, 10).map(it => ({it, toNo: Math.random() < .5}));
+  choice({qs, title: `Quiz: ${src.no}`, backHref,
+    render({it, toNo}) {
+      let others = shuffle(src.items.filter(o => !clash(o, it)));
+      if (others.length < 3) others = others.concat(shuffle(wide.filter(o => !clash(o, it) && !others.includes(o))));
+      const opts = shuffle([it, ...others.slice(0, 3)]);
+      return {
+        prompt: toNo ? `<div class="say-row">${spk(it.el)}<p class="big" lang="el">${esc(it.el)}</p></div><p class="muted center">Hva betyr dette?</p>` : `<p class="big">${esc(it.no)}</p><p class="muted center">Hva heter dette på gresk?</p>`,
+        opts: opts.map(o => toNo ? o.no : o.el), right: opts.indexOf(it),
+        feedback: `<div class="say-row">${spk(it.el)}<p><span lang="el"><b>${esc(it.el)}</b></span><br>${esc(it.no)}</p></div>${it.note ? `<p class="note">${mix(it.note)}</p>` : ''}`,
+        say0: toNo ? it.el : '', speak: toNo ? '' : it.el,
+      };
+    },
+    onDone: score => finish(`Du fikk ${score} av ${qs.length} riktige.`, backHref, () => quizRoute(spec)),
+  });
+}
+function exercise(id) {
+  const u = units.find(x => x.id === id); if (!u) return notFound();
+  const backHref = `#/gram/${u.id}`;
+  choice({qs: u.q, title: u.no, backHref,
+    render(x) {
+      const opts = shuffle(x.opts.slice()), greek = GR.test(x.p) && x.p.includes('___'), full = x.p.replace('___', x.r).replace(/\s*\([^)]*\)\s*$/, ''); // uten hintet i parentes
+      return {
+        prompt: `<p class="big"${greek ? ' lang="el"' : ''}>${esc(x.p).replace('___', '<span class="blank" aria-label="tomt felt">&nbsp;</span>')}</p>`,
+        opts, right: opts.indexOf(x.r),
+        feedback: `${greek ? `<div class="say-row">${spk(full)}<p lang="el"><b>${esc(full)}</b></p></div>` : `<p>Riktig svar: <b>${mix(x.r)}</b></p>`}${x.no ? `<p>${esc(x.no)}</p>` : ''}${x.why ? `<p class="note">${mix(x.why)}</p>` : ''}`,
+        speak: greek ? full : '',
+      };
+    },
+    onDone: score => { S.g[u.id] = Math.max(S.g[u.id] || 0, score); save(); finish(`Du fikk ${score} av ${u.q.length} riktige${score >= Math.ceil(u.q.length * 0.8) ? ' – kapittelet er bestått!' : '. Du trenger 80 % for å bestå.'}`, backHref, () => exercise(id)); },
+  });
+}
+
+function cardsRoute(spec) {
+  const [mode, id] = spec.split(':'), t = topics.find(x => x.id === id), g = groups.find(x => x.id === id && !x.text), src = t || g;
+  if (!src) return notFound();
+  cards(mode === 'ny' ? src.items.filter(i => !S.c[i.k]).slice(0, 10) : src.items, src.no, `#/${t ? 'ord' : 'fraser'}/${id}`);
+}
+
+function settings() {
+  setTitle('Innstillinger');
+  const has = 'speechSynthesis' in window;
+  app.innerHTML = `<div class="box set"><h2>Kort</h2>
+    ${[['el', 'Gresk → norsk'], ['no', 'Norsk → gresk'], ['mix', 'Blandet']].map(([v, l]) => `<label><input type="radio" name="dir" value="${v}"${S.set.dir === v ? ' checked' : ''}> ${l}</label>`).join('')}
+  </div>
+  <div class="box set"><h2>Uttale</h2>
+    <label><input type="checkbox" id="auto"${S.set.auto ? ' checked' : ''}> Les opp gresk automatisk</label>
+    <label for="rate">Hastighet</label><div class="row"><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.set.rate}" aria-label="Talehastighet"><button class="btn" id="try" style="flex:0 0 auto;width:auto;margin:0">Prøv</button></div>
+    <p class="muted" id="vs">${!has ? 'Denne nettleseren kan ikke lese opp tekst.' : 'Ser etter gresk stemme …'}</p>
+  </div>
+  <div class="box"><h2>Legg appen på hjemskjermen</h2>
+    <p><b>iPhone:</b> Åpne siden i Safari, trykk Del-knappen og velg «Legg til på Hjem-skjerm».</p>
+    <p><b>Android:</b> Åpne siden i Chrome, trykk menyen ⋮ og velg «Installer app» eller «Legg til på startskjermen».</p>
+    <p class="muted">Appen virker også uten nett etter første besøk.</p>
+  </div>
+  <div class="box"><h2>Fremgang</h2><p class="muted">Fremgangen lagres bare på denne enheten.</p><button class="btn bad" id="reset">Nullstill all fremgang</button></div>
+  <p class="muted center">${topics.reduce((n, t) => n + t.items.length, 0)} ord · ${groups.filter(g => !g.text).reduce((n, g) => n + g.items.length, 0)} fraser · ${groups.filter(g => g.text).length} lesetekster · ${units.length} grammatikkapitler med ${units.reduce((n, u) => n + u.q.length, 0)} oppgaver</p>`;
+  app.querySelectorAll('[name=dir]').forEach(r => r.onchange = () => { S.set.dir = r.value; save(); });
+  $('#auto').onchange = e => { S.set.auto = e.target.checked; save(); };
+  $('#rate').onchange = e => { S.set.rate = +e.target.value; save(); };
+  $('#try').onclick = () => say('Καλημέρα! Τι κάνεις;');
+  $('#reset').onclick = () => { if (confirm('Vil du slette all fremgang? Dette kan ikke angres.')) { S.c = {}; S.g = {}; S.streak = {d: 0, n: 0}; save(); location.hash = '#/'; } };
+  if (has) setTimeout(() => { pickVoice(); $('#vs') && ($('#vs').textContent = voice ? `Gresk stemme: ${voice.name}` : 'Fant ingen gresk stemme på enheten. iPhone: Innstillinger → Tilgjengelighet → Opplest innhold → Stemmer → Gresk. Android: Innstillinger → Tekst til tale → installer gresk.'); }, 400);
+}
+
+const routes = [
+  [/^$/, home], [/^ord$/, topicsView], [/^ord\/(.+)$/, topicView], [/^fraser$/, groupsView], [/^fraser\/(.+)$/, groupView],
+  [/^gram$/, gramList], [/^gram\/(.+)$/, unitView], [/^ovelse\/(.+)$/, exercise], [/^kort\/(.+)$/, cardsRoute],
+  [/^quiz\/(.+)$/, quizRoute], [/^repeter$/, () => cards(shuffle(due()).slice(0, 50), 'Repetisjon', '#/')], [/^innst$/, settings],
+];
+function route() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  onKey = null;
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  const r = routes.find(([re]) => re.test(h));
+  r ? r[1](...h.match(r[0]).slice(1)) : notFound();
+  const tab = h.split('/')[0].replace(/^(kort|quiz)$/, '').replace('ovelse', 'gram');
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#back').hidden = !h;
+  window.scrollTo(0, 0); app.focus({preventScroll: true});
+}
+$('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
