@@ -79,6 +79,8 @@ p{margin:0 0 10px}
 .tr{display:block;color:var(--mut)}
 .set label{display:flex;align-items:center;gap:10px;min-height:44px}
 .set input[type=range]{flex:1}
+.inp{display:block;width:100%;min-height:52px;margin:0 0 10px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:1.2rem}
+.say-row.left{justify-content:flex-start}
 input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
 </style>
 </head>
@@ -109,10 +111,11 @@ const GR = /[\u0370-\u03FF\u1F00-\u1FFF]/;
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // Innhold
+const qrows = s => rows(s || '').map(([p, r, w, no, why]) => ({p, r, opts: [r, ...w.split(';').map(s => s.trim())], no, why}));
 const items = (t, p) => rows(t.w).map(([el, no, note]) => ({k: p + el, el, no, note}));
 const topics = ORD.map(t => ({...t, items: items(t, 'v:')}));
-const groups = FRASER.map(g => ({...g, items: items(g, 'p:')}));
-const units = GRAM.map(u => ({...u, ex: rows(u.ex || ''), q: rows(u.q).map(([p, r, w, no, why]) => ({p, r, opts: [r, ...w.split(';').map(s => s.trim())], no, why}))}));
+const groups = FRASER.map(g => ({...g, items: items(g, 'p:'), q: qrows(g.q)}));
+const units = GRAM.map(u => ({...u, ex: rows(u.ex || ''), q: qrows(u.q)}));
 const cardItems = [...topics, ...groups.filter(g => !g.text)].flatMap(t => t.items);
 
 // Lagring: egen nøkkel, så appen ikke deler data med andre sider på samme domene.
@@ -178,6 +181,7 @@ function home() {
     ${d ? btn('#/repeter', 'Repeter nå', 'primary') : ''}
     ${nextT ? btn(`#/kort/ny:${nextT.id}`, `Lær nye ord: ${nextT.no}`, d ? '' : 'primary') : ''}
     ${nextU ? btn(`#/gram/${nextU.id}`, `Grammatikk: ${nextU.no}`) : ''}
+    ${btn('#/tips', 'Slik lærer du best')}
   </section>
   <section class="box stats">
     <div><b>${learned(cardItems)}</b><span>ord og fraser øvd</span></div>
@@ -196,6 +200,7 @@ function deck(src, kind) {
   const unseen = src.items.filter(i => !S.c[i.k]).length;
   return `${unseen ? btn(`#/kort/ny:${src.id}`, `Lær nye (${Math.min(10, unseen)})`, 'primary') : ''}
     <div class="row">${btn(`#/kort/alle:${src.id}`, 'Øv på alle')}${btn(`#/quiz/${kind}:${src.id}`, 'Quiz')}</div>
+    <div class="row">${btn(`#/lytt/${kind}:${src.id}`, 'Lytt')}${btn(`#/skriv/${kind}:${src.id}`, 'Skriv')}</div>
     <ul class="words">${src.items.map(wordRow).join('')}</ul>`;
 }
 function topicView(id) {
@@ -206,21 +211,30 @@ function topicView(id) {
 
 function groupsView() {
   setTitle('Fraser og tekster');
-  const ph = groups.filter(g => !g.text), tx = groups.filter(g => g.text);
+  const ph = groups.filter(g => !g.text), secs = {};
+  for (const g of groups.filter(g => g.text)) (secs[g.sec || 'Lesetekster'] ||= []).push(g);
   app.innerHTML = `<h2>Fraser til hverdagen</h2><ul class="list">${ph.map(g => listItem(`#/fraser/${g.id}`, g.no, g.el, g.items)).join('')}</ul>
-  <h2>Lesetekster</h2><ul class="list">${tx.map(g => `<li><a class="li" href="#/fraser/${g.id}"><span><b>${esc(g.no.replace('Lesetekst: ', ''))}</b><small lang="el">${esc(g.el)}</small></span></a></li>`).join('')}</ul>`;
+  ${Object.entries(secs).map(([sec, l]) => `<h2>${esc(sec)}</h2><ul class="list">${l.map(g => `<li><a class="li" href="#/fraser/${g.id}"><span><b>${esc(g.no.replace('Lesetekst: ', ''))}</b><small lang="el">${esc(g.el)}</small></span>${g.q.length && S.g[g.id] != null ? `<span class="tag">${S.g[g.id]}/${g.q.length}</span>` : ''}</a></li>`).join('')}</ul>`).join('')}`;
 }
 function groupView(id) {
   const g = groups.find(x => x.id === id); if (!g) return notFound();
   setTitle(g.text ? g.el : g.no);
   if (!g.text) { app.innerHTML = deck(g, 'fraser'); return; }
-  app.innerHTML = `<p class="muted">${esc(g.no)}. Trykk på en setning for å høre den og se oversettelsen.</p>
+  if (g.tale) {
+    app.innerHTML = `<p class="muted">${esc(g.no)}. Les oppgaven og svar høyt på gresk før du ser modellsvaret. Ta gjerne opp deg selv med telefonen og sammenlign.</p>
+    ${g.items.map((i, n) => `<div class="box"><p><b>${n + 1}.</b> ${esc(i.note)}</p><button class="btn" data-show>Vis modellsvar</button><div hidden><div class="say-row left">${spk(i.el)}<p lang="el"><b>${esc(i.el)}</b></p></div><p class="muted">${esc(i.no)}</p></div></div>`).join('')}`;
+    app.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { b.hidden = true; b.nextElementSibling.hidden = false; say(b.nextElementSibling.querySelector('[data-say]').dataset.say); });
+    return;
+  }
+  app.innerHTML = `<p class="muted">${esc(g.no)}. Trykk på en setning for å høre den og se oversettelsen.${g.q.length ? ' Lytteøvelse: skjul teksten, trykk «Les høyt» og svar på spørsmålene.' : ''}</p>
   <div class="row"><button class="btn" id="all" aria-pressed="false">Vis oversettelse</button><button class="btn" id="read">Les høyt</button></div>
-  <div class="box text">${g.items.map(i => `<p><button class="sent" lang="el" aria-expanded="false">${esc(i.el)}</button><span class="tr" hidden>${esc(i.no)}${i.note ? ` (${esc(i.note)})` : ''}</span></p>`).join('')}</div>`;
+  <div class="row"><button class="btn" id="hide" aria-pressed="false">Skjul teksten</button>${g.q.length ? btn(`#/ovelse/${g.id}`, `Spørsmål (${g.q.length})`, 'primary') : ''}</div>
+  <div class="box text" id="txt">${g.items.map(i => `<p><button class="sent" lang="el" aria-expanded="false">${esc(i.el)}</button><span class="tr" hidden>${esc(i.no)}${i.note ? ` (${esc(i.note)})` : ''}</span></p>`).join('')}</div>`;
   const show = (b, on) => { b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; };
   app.querySelectorAll('.sent').forEach(b => b.onclick = () => { show(b, b.getAttribute('aria-expanded') !== 'true'); say(b.textContent); });
   $('#all').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Skjul oversettelse' : 'Vis oversettelse'; app.querySelectorAll('.sent').forEach(b => show(b, on)); };
   $('#read').onclick = () => say(g.items.map(i => i.el).join(' '));
+  $('#hide').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Vis teksten' : 'Skjul teksten'; $('#txt').hidden = on; };
 }
 
 function gramList() {
@@ -292,46 +306,110 @@ function choice({qs, title, backHref, render, onDone}) {
     };
     bs.forEach((b, i) => b.onclick = () => pick(i));
     onKey = e => { const k = +e.key; if (k >= 1 && k <= bs.length) pick(k - 1); };
-    if (r.say0 && S.set.auto) say(r.say0);
+    if (r.say0 && (S.set.auto || r.force)) say(r.say0);
   };
   ask();
 }
-function quizRoute(spec) {
+function quizRoute(spec, listen) {
   const [kind, id] = spec.split(':'), all = kind === 'ord' ? topics : groups.filter(g => !g.text), src = all.find(t => t.id === id);
   if (!src) return notFound();
   const backHref = `#/${kind}/${id}`, wide = all.flatMap(t => t.items);
-  const qs = shuffle(src.items.slice()).slice(0, 10).map(it => ({it, toNo: Math.random() < .5}));
-  choice({qs, title: `Quiz: ${src.no}`, backHref,
+  const qs = shuffle(src.items.slice()).slice(0, 10).map(it => ({it, toNo: listen || Math.random() < .5}));
+  choice({qs, title: `${listen ? 'Lytt' : 'Quiz'}: ${src.no}`, backHref,
     render({it, toNo}) {
       // Velg distraktorer som ikke kolliderer med svaret eller med hverandre (to like oversettelser).
       const opts = [it];
       for (const o of [...shuffle(src.items.slice()), ...shuffle(wide.slice())]) if (opts.length < 4 && !opts.some(x => clash(x, o))) opts.push(o);
       shuffle(opts);
       return {
-        prompt: toNo ? `<div class="say-row">${spk(it.el)}<p class="big" lang="el">${esc(it.el)}</p></div><p class="muted center">Hva betyr dette?</p>` : `<p class="big">${esc(it.no)}</p><p class="muted center">Hva heter dette på gresk?</p>`,
+        prompt: listen ? `<div class="say-row">${spk(it.el)}</div><p class="muted center">Lytt. Hva betyr dette? Trykk på høyttaleren for å høre igjen.</p>${'speechSynthesis' in window ? '' : '<p class="muted center">Denne nettleseren kan ikke lese opp tekst.</p>'}`
+          : toNo ? `<div class="say-row">${spk(it.el)}<p class="big" lang="el">${esc(it.el)}</p></div><p class="muted center">Hva betyr dette?</p>` : `<p class="big">${esc(it.no)}</p><p class="muted center">Hva heter dette på gresk?</p>`,
         opts: opts.map(o => toNo ? o.no : o.el), right: opts.indexOf(it),
         feedback: `<div class="say-row">${spk(it.el)}<p><span lang="el"><b>${esc(it.el)}</b></span><br>${esc(it.no)}</p></div>${it.note ? `<p class="note">${mix(it.note)}</p>` : ''}`,
-        say0: toNo ? it.el : '', speak: toNo ? '' : it.el,
+        say0: toNo ? it.el : '', speak: toNo ? '' : it.el, force: listen,
       };
     },
-    onDone: score => finish(`Du fikk ${score} av ${qs.length} riktige.`, backHref, () => quizRoute(spec)),
+    onDone: score => finish(`Du fikk ${score} av ${qs.length} riktige.`, backHref, () => quizRoute(spec, listen)),
   });
 }
 function exercise(id) {
-  const u = units.find(x => x.id === id); if (!u) return notFound();
-  const backHref = `#/gram/${u.id}`;
+  const isUnit = units.some(x => x.id === id), u = units.find(x => x.id === id) || groups.find(x => x.id === id && x.q.length); if (!u) return notFound();
+  const backHref = `#/${isUnit ? 'gram' : 'fraser'}/${u.id}`;
   choice({qs: u.q, title: u.no, backHref,
     render(x) {
-      const opts = shuffle(x.opts.slice()), greek = GR.test(x.p) && x.p.includes('___'), full = x.p.replace('___', x.r).replace(/\s*\([^)]*\)\s*$/, ''); // uten hintet i parentes
+      // Gresk setning: med ___ (grammatikk) eller et helt gresk spørsmål (spørsmål til tekst).
+      const opts = shuffle(x.opts.slice()), blank = x.p.includes('___'), greek = GR.test(x.p) && (blank || !/[a-zæøå]/i.test(x.p)), full = x.p.replace('___', x.r).replace(/\s*\([^)]*\)\s*$/, ''); // uten hintet i parentes
       return {
         prompt: `<p class="big"${greek ? ' lang="el"' : ''}>${esc(x.p).replace('___', '<span class="blank" aria-label="tomt felt">&nbsp;</span>')}</p>`,
         opts, right: opts.indexOf(x.r),
-        feedback: `${greek ? `<div class="say-row">${spk(full)}<p lang="el"><b>${esc(full)}</b></p></div>` : `<p>Riktig svar: <b>${mix(x.r)}</b></p>`}${x.no ? `<p>${esc(x.no)}</p>` : ''}${x.why ? `<p class="note">${mix(x.why)}</p>` : ''}`,
+        feedback: `${greek ? `<div class="say-row">${spk(full)}<p lang="el"><b>${esc(full)}</b></p></div>` : ''}${greek && blank ? '' : `<p>Riktig svar: <b>${mix(x.r)}</b></p>`}${x.no ? `<p>${esc(x.no)}</p>` : ''}${x.why ? `<p class="note">${mix(x.why)}</p>` : ''}`,
         speak: greek ? full : '',
       };
     },
-    onDone: score => { S.g[u.id] = Math.max(S.g[u.id] || 0, score); save(); finish(`Du fikk ${score} av ${u.q.length} riktige${score >= Math.ceil(u.q.length * 0.8) ? ' – kapittelet er bestått!' : '. Du trenger 80 % for å bestå.'}`, backHref, () => exercise(id)); },
+    onDone: score => { S.g[u.id] = Math.max(S.g[u.id] || 0, score); save(); finish(`Du fikk ${score} av ${u.q.length} riktige${!isUnit ? '.' : score >= Math.ceil(u.q.length * 0.8) ? ' – kapittelet er bestått!' : '. Du trenger 80 % for å bestå.'}`, backHref, () => exercise(id)); },
   });
+}
+
+// Skriv: norsk vises, svaret skrives på gresk. Aksentfeil gir «nesten», ikke riktig.
+const norm = s => s.normalize('NFC').toLowerCase().replace(/[.,!?;:·\u037E\u0387«»"'’…–-]/g, ' ').replace(/σ(?=\s|$)/g, 'ς').replace(/\s+/g, ' ').trim();
+const bare = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+const KEYB = 'Du trenger gresk tastatur. iPhone: Innstillinger → Generelt → Tastatur → Tastaturer → Legg til nytt tastatur → Gresk. Android: Gboard-innstillinger → Språk → Legg til tastatur → Gresk. Bytt tastatur med jordklode-tasten.';
+function write(spec) {
+  const [kind, id] = spec.split(':'), all = kind === 'ord' ? topics : groups.filter(g => !g.text), src = all.find(t => t.id === id);
+  if (!src) return notFound();
+  const backHref = `#/${kind}/${id}`, qs = shuffle(src.items.slice()).slice(0, 10);
+  setTitle(`Skriv: ${src.no}`);
+  let n = 0, score = 0;
+  const ask = () => {
+    if (n === qs.length) return finish(`Du skrev ${score} av ${qs.length} helt riktig.`, backHref, () => write(spec));
+    const it = qs[n], ans = it.el.split('/').map(speakable);
+    app.innerHTML = `<p class="muted center">${n + 1} av ${qs.length}</p><div class="card"><p class="big">${esc(it.no)}</p><p class="muted center">Skriv på gresk, med aksent${it.el.match(/^(ο|η|το|οι|τα) /) ? ' og artikkel' : ''}.</p></div>
+    <form id="f"><input id="in" class="inp" lang="el" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Svar på gresk"><button class="btn primary">Sjekk</button></form>
+    <div id="fb" aria-live="polite"></div>${n ? '' : `<p class="muted">${KEYB}</p>`}`;
+    $('#f').onsubmit = e => {
+      e.preventDefault();
+      const v = norm($('#in').value); if ($('#in').readOnly || !v) return;
+      const ok = ans.some(a => norm(a) === v), near = !ok && ans.some(a => bare(norm(a)) === bare(v));
+      if (ok) score++;
+      $('#in').readOnly = true; $('#f button').hidden = true; touch();
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><p><b>${ok ? 'Riktig!' : near ? 'Nesten – sjekk aksenten.' : 'Ikke helt.'}</b></p><div class="say-row left">${spk(it.el)}<p><span lang="el"><b>${esc(it.el)}</b></span><br>${esc(it.no)}</p></div>${it.note ? `<p class="note">${mix(it.note)}</p>` : ''}</div><button class="btn primary" id="next">${n + 1 < qs.length ? 'Neste' : 'Se resultat'}</button>`;
+      if (S.set.auto) say(it.el);
+      $('#next').onclick = () => { n++; ask(); }; $('#next').focus();
+    };
+    $('#in').focus();
+  };
+  ask();
+}
+
+function tips() {
+  setTitle('Slik lærer du best');
+  app.innerHTML = `<article class="box lesson">
+  <h2>Hver dag, litt</h2>
+  <ul><li><b>Repeter</b> kortene som venter. Appen viser ord igjen like før du glemmer dem (etter 1, 3, 7, 14, 30 og 60 dager).</li>
+  <li><b>Lær 10 nye</b> ord eller fraser om gangen, ikke mer.</li>
+  <li>Ta ett <b>grammatikkapittel</b> i uka. Les forklaringen, øv til du har 80 % riktig, og ta det igjen uka etter.</li></ul>
+  <h2>De fire ferdighetene</h2>
+  <ul><li><b>Lytte:</b> «Lytt» i hvert tema spiller av gresk uten tekst. I lesetekstene kan du skjule teksten, trykke «Les høyt» og svare på spørsmålene.</li>
+  <li><b>Lese:</b> Les tekstene først uten oversettelse. Trykk bare på setningene du ikke forstår.</li>
+  <li><b>Skrive:</b> «Skriv» i hvert tema sjekker stavemåte og aksent bokstav for bokstav. Skriv også egne tekster: bruk modelltekstene (e-post, klage, anmeldelse) som mal.</li>
+  <li><b>Snakke:</b> Under «Snakk og presenter» svarer du høyt før du ser modellsvaret. Ta opp deg selv og sammenlign uttalen med opplesningen.</li></ul>
+  <h2>Strategier som virker</h2>
+  <ul><li>Lær ord i <b>fraser</b>, ikke alene: «κάνει κρύο», ikke bare «κρύο».</li>
+  <li>Lær substantiv <b>med artikkel</b> (ο, η, το). Da lærer du kjønnet samtidig.</li>
+  <li>Si alt <b>høyt</b>, og pass på aksenten. Trykket kan endre betydningen: πότε (når?), ποτέ (aldri).</li>
+  <li>Skriv <b>fem setninger om deg selv</b> med nye ord. Det du bruker om ditt eget liv, husker du.</li>
+  <li>Se etter <b>mønstre</b>: endelser (-ω, -εις, -ει …), og ord du kjenner fra norsk (δημοκρατία, θέατρο, μουσική).</li>
+  <li>Bruk det du kan fra før: du har lært engelsk, og du kjenner greske bokstaver fra matte (π, Σ, Δ, α, β, λ).</li>
+  <li>Feil er en del av læringen. Grekere blir glade for at du prøver.</li></ul>
+  <h2>Digitale ressurser</h2>
+  <ul><li><b>Gresk tastatur</b> på mobilen. ${esc(KEYB.replace('Du trenger gresk tastatur. ', ''))}</li>
+  <li><a href="https://www.greek-language.gr" target="_blank" rel="noopener">greek-language.gr</a>: Πύλη για την ελληνική γλώσσα, med den store ordboka over moderne gresk (Τριανταφυλλίδη).</li>
+  <li><a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a>: bøyning av greske verb og substantiv i tabeller.</li>
+  <li><a href="https://forvo.com" target="_blank" rel="noopener">Forvo</a>: hør ord uttalt av grekere.</li>
+  <li><a href="https://www.ertnews.gr" target="_blank" rel="noopener">ertnews.gr</a>: nyheter fra ERT, den greske statskanalen (som NRK).</li>
+  <li>Musikk: søk på «ρεμπέτικα» eller «Θεοδωράκης» i en strømmetjeneste, og les teksten mens du hører.</li>
+  <li>Maskinoversettelse er nyttig, men kan ta feil. Sjekk viktige ord i en ordbok.</li></ul>
+  </article>`;
 }
 
 function cardsRoute(spec) {
@@ -369,7 +447,7 @@ function settings() {
 const routes = [
   [/^$/, home], [/^ord$/, topicsView], [/^ord\/(.+)$/, topicView], [/^fraser$/, groupsView], [/^fraser\/(.+)$/, groupView],
   [/^gram$/, gramList], [/^gram\/(.+)$/, unitView], [/^ovelse\/(.+)$/, exercise], [/^kort\/(.+)$/, cardsRoute],
-  [/^quiz\/(.+)$/, quizRoute], [/^repeter$/, () => cards(shuffle(due()).slice(0, 50), 'Repetisjon', '#/')], [/^innst$/, settings],
+  [/^quiz\/(.+)$/, s => quizRoute(s)], [/^lytt\/(.+)$/, s => quizRoute(s, true)], [/^skriv\/(.+)$/, write], [/^tips$/, tips], [/^repeter$/, () => cards(shuffle(due()).slice(0, 50), 'Repetisjon', '#/')], [/^innst$/, settings],
 ];
 function route() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -377,7 +455,7 @@ function route() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   const r = routes.find(([re]) => re.test(h));
   r ? r[1](...h.match(r[0]).slice(1)) : notFound();
-  const tab = h.split('/')[0].replace(/^(kort|quiz)$/, '').replace('ovelse', 'gram');
+  const tab = h.split('/')[0].replace(/^(kort|quiz|lytt|skriv|tips)$/, '').replace('ovelse', groups.some(g => g.id === h.split('/')[1]) ? 'fraser' : 'gram');
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#back').hidden = !h;
   window.scrollTo(0, 0); app.focus({preventScroll: true});

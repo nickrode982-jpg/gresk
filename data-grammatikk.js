@@ -986,5 +986,45 @@ ___ τα νέα, η Μαρία άρχισε να κλαίει. (ακούω) | Α
 ___ πολύ, θα μάθεις γρήγορα. (διαβάζω) | Διαβάζοντας | Διαβάζεις; Διάβασες | Ved å lese mye lærer du fort. | A-verb → -οντας.
 ___ από το σπίτι, είδα ότι έβρεχε. (βγαίνω) | Βγαίνοντας | Βγαίνω; Βγήκα | Da jeg gikk ut av huset, så jeg at det regnet. | βγαίνω → βγαίνοντας.
 Ο Γιάννης πέρασε όλο το απόγευμα ___ στο τηλέφωνο. (μιλάω) | μιλώντας | μιλάει; μίλησε | Giannis tilbrakte hele ettermiddagen med å snakke i telefonen. | μιλάω → μιλώντας.
+`},
+{id:'norsk', lvl:'B1', no:'Gresk og norsk: likt og ulikt', el:'Ελληνικά και νορβηγικά', html:`
+<p>Når du vet hva som er likt og ulikt i gresk og norsk, unngår du de vanligste feilene nordmenn gjør.</p>
+<h3>Likt</h3>
+<ul><li><b>Tre kjønn:</b> Gresk har hankjønn, hunkjønn og intetkjønn, som norsk. Men kjønnet stemmer ikke alltid: <b>το κορίτσι</b> (jenta) er intetkjønn.</li>
+<li><b>Mange felles ord:</b> demokrati (δημοκρατία), teater (θέατρο), musikk (μουσική), telefon (τηλέφωνο), krise (κρίση). Norsk har fått dem fra gresk, ofte gjennom latin.</li>
+<li>Du kjenner allerede mange greske bokstaver fra matte og naturfag: π, Σ, Δ, α, β, γ, λ, μ, Ω.</li></ul>
+<h3>Ulikt</h3>
+<table><tr><th>Gresk</th><th>Norsk</th></tr>
+<tr><td>Verbendelsen viser hvem som gjør noe, så pronomenet sløyfes: <b>Μιλάω</b> ελληνικά.</td><td>Pronomenet må med: <b>Jeg</b> snakker gresk.</td></tr>
+<tr><td>Ingen infinitiv, men <b>να</b> + verb: Προσπαθώ <b>να μάθω</b>.</td><td>Infinitiv: Jeg prøver <b>å lære</b>.</td></tr>
+<tr><td>Bestemt artikkel foran: <b>ο</b> σκύλος</td><td>Bestemt form bak: hund<b>en</b></td></tr>
+<tr><td>Artikkel foran navn: <b>ο</b> Νίκος, <b>η</b> Μαρία</td><td>Ingen artikkel: Nikos, Maria</td></tr>
+<tr><td>Spørsmål har samme ordstilling, bare tonen stiger: Μιλάς ελληνικά;</td><td>Verbet først: Snakker du gresk?</td></tr>
+<tr><td>Dobbel nektelse: <b>Δεν</b> είδα <b>κανέναν</b>.</td><td>Én nektelse: Jeg så ingen.</td></tr>
+<tr><td>Substantiv og adjektiv bøyes i kasus: ο φίλος, του φίλου, τον φίλο</td><td>Kasus bare i pronomen: jeg – meg</td></tr>
+<tr><td>Aspekt: θα γράφω (skal skrive, ofte eller lenge), θα γράψω (skal skrive, én gang)</td><td>Samme form: skal skrive</td></tr>
+<tr><td>Spørsmålstegnet er <b>;</b></td><td>?</td></tr></table>
+<h3>Falske venner</h3>
+<table><tr><th>Gresk</th><th>betyr</th><th>betyr ikke</th></tr>
+<tr><td>η αποθήκη</td><td>lager, bod</td><td>apotek (= το φαρμακείο)</td></tr>
+<tr><td>το γυμνάσιο</td><td>ungdomsskole</td><td>gymnas, videregående (= το λύκειο)</td></tr>
+<tr><td>η σχολή</td><td>fakultet, høyskole</td><td>skole (= το σχολείο)</td></tr>
+<tr><td>η πολιτική</td><td>politikk</td><td>politi (= η αστυνομία)</td></tr>
+<tr><td>το φαρμάκι</td><td>gift</td><td>medisin (= το φάρμακο)</td></tr></table>`,
+ex:`
+Μιλάω ελληνικά. | Jeg snakker gresk.
+Προσπαθώ να μάθω ελληνικά. | Jeg prøver å lære gresk.
+Ο Νίκος είναι φίλος μου. | Nikos er vennen min.
+Δεν ήρθε κανείς. | Det kom ingen.
+Μιλάς νορβηγικά; | Snakker du norsk?
+`, q:`
+Θέλω ___ ελληνικά. (å lære) | να μάθω | μαθαίνω; μάθω | Jeg vil lære gresk. | Gresk har ingen infinitiv: etter θέλω kommer να + verb.
+Hvordan sier du «Nikos er her»? | Ο Νίκος είναι εδώ. | Νίκος είναι εδώ.; Το Νίκος είναι εδώ. | | Gresk har artikkel foran navn, og Νίκος er hankjønn: ο.
+Δεν είδα ___ στο πάρτι. (ingen) | κανέναν | κανείς; κανενός | Jeg så ingen på festen. | Dobbel nektelse: δεν + κανέναν. Det er objekt, derfor akkusativ κανέναν.
+___ κορίτσι είναι εδώ. (jenta) | Το | Η; Ο | Jenta er her. | κορίτσι er intetkjønn på gresk, selv om «jente» er hunkjønn på norsk.
+Hva betyr «Μιλάμε ελληνικά»? | Vi snakker gresk. | Jeg snakker gresk.; De snakker gresk. | | Endelsen -με viser «vi». Pronomenet trengs ikke.
+Hva betyr «η αποθήκη»? | lager, bod | apotek; bibliotek | | Apotek heter το φαρμακείο, bibliotek heter η βιβλιοθήκη.
+Hva heter videregående skole på gresk? | το λύκειο | το γυμνάσιο; το γυμναστήριο | | Το γυμνάσιο er ungdomsskolen, το γυμναστήριο er treningssenteret.
+Hvilket tegn er spørsmålstegn på gresk? | ; | ?; · | | ; er spørsmålstegn. · er gresk semikolon.
 `}
 ];

@@ -3,9 +3,10 @@
 A phone app (PWA) for learning Modern Greek at A2–B1 level, made for Norwegian (bokmål) speakers.
 It is completely separate from `study-quiz`: its own repo, its own storage (`gresk:*`) and its own offline cache (`gresk-*`).
 
-- **Ord** – 1,548 words in 35 topics, with flashcards (spaced repetition) and quizzes
-- **Grammatikk** – 22 chapters from articles to conditionals, with 361 exercises
-- **Fraser** – 19 sets of everyday phrases and 10 reading texts with translations
+- **Ord** – 1,548 words in 35 topics, with flashcards (spaced repetition), quizzes, listening quizzes and typing practice
+- **Grammatikk** – 23 chapters from articles to conditionals, plus Greek compared with Norwegian, with 369 exercises
+- **Fraser** – 20 sets of everyday phrases; 13 reading texts, 5 dialogues and 8 texts on culture, society and history, all with translations and comprehension questions; 3 sets of speaking tasks with model answers
+- **Slik lærer du best** – learning strategies and digital resources
 - Greek read-aloud uses the phone's own Greek voice
 
 Open the GitHub Pages link on your phone and choose **Add to Home Screen**. It works offline after the first visit.

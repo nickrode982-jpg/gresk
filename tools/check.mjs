@@ -21,6 +21,23 @@ const GR = /[\u0370-\u03FF\u1F00-\u1FFF]/;
 const LAT = /[A-Za-zÆØÅæøå]/;
 const seen = new Map();
 
+// Flervalgsoppgaver (grammatikk og spørsmål til tekster): «setning | riktig | feil; feil | norsk | forklaring».
+function checkQ(at, text, min, spell, wrongsToo) { // feil alternativer i grammatikk er ofte feil former med vilje
+  const qs = rows(text || '');
+  if (qs.length < min) fail(at, `bare ${qs.length} oppgaver`);
+  for (const r of qs) {
+    const where = `${at} oppg: ${r[0]}`;
+    if (r.length < 4 || r.length > 5) { fail(where, `${r.length} felt`); continue; }
+    const [prompt, right, wrongs, no, why] = r, opts = [right, ...wrongs.split(';').map(s => s.trim())];
+    if (opts.length < 3) fail(where, 'færre enn 3 alternativer');
+    if (new Set(opts).size !== opts.length) fail(where, 'like alternativer');
+    if (opts.some(o => !o)) fail(where, 'tomt alternativ');
+    if (GR.test(prompt) && !/[?;]$/.test(prompt) && !prompt.includes('___')) fail(where, 'gresk setning uten ___');
+    if (!spell) continue;
+    greek.push([where, prompt.replace('___', right)]); if (wrongsToo) for (const o of opts.slice(1)) greek.push([where, o]);
+    norsk.push([where, prompt]); if (no) norsk.push([where, no]); if (why) { norsk.push([where, why]); greek.push([where, why]); }
+  }
+}
 for (const t of ORD) for (const r of rows(t.w)) {
   const where = `ord/${t.id}: ${r[0]}`;
   if (r.length === 3 && !r[2]) r.pop();
@@ -40,6 +57,10 @@ for (const g of FRASER) for (const r of rows(g.w)) {
   greek.push([where, r[0]]); norsk.push([where, r[1]]);
   if (r[2]) { greek.push([where, r[2]]); norsk.push([where, r[2]]); }
 }
+for (const g of FRASER) {
+  if (g.q) { if (!g.text || g.tale) fail(`fraser/${g.id}`, 'spørsmål passer bare til lesetekster'); checkQ(`fraser/${g.id}`, g.q, 3, true, true); }
+  if (g.tale) for (const r of rows(g.w)) if (!r[2]) fail(`fraser/${g.id}: ${r[0]}`, 'snakkeoppgave uten oppgavetekst');
+}
 for (const u of GRAM) {
   const spell = u.id !== 'alfabet'; // alfabetkapitlet er enkeltbokstaver og uttaleskrift, kontrollert for hånd
   for (const r of rows(u.ex || '')) {
@@ -47,20 +68,7 @@ for (const u of GRAM) {
     if (r.length !== 2) fail(where, `${r.length} felt`);
     if (spell) { greek.push([where, r[0]]); norsk.push([where, r[1]]); }
   }
-  const qs = rows(u.q);
-  if (qs.length < 6) fail(`gram/${u.id}`, `bare ${qs.length} oppgaver`);
-  for (const r of qs) {
-    const where = `gram/${u.id} oppg: ${r[0]}`;
-    if (r.length < 4 || r.length > 5) { fail(where, `${r.length} felt`); continue; }
-    const [prompt, right, wrongs, no, why] = r, opts = [right, ...wrongs.split(';').map(s => s.trim())];
-    if (opts.length < 3) fail(where, 'færre enn 3 alternativer');
-    if (new Set(opts).size !== opts.length) fail(where, 'like alternativer');
-    if (opts.some(o => !o)) fail(where, 'tomt alternativ');
-    if (GR.test(prompt) && !prompt.endsWith('?') && !prompt.includes('___')) fail(where, 'gresk setning uten ___');
-    if (!spell) continue;
-    greek.push([where, prompt.replace('___', right)]);
-    norsk.push([where, prompt]); if (no) norsk.push([where, no]); if (why) { norsk.push([where, why]); greek.push([where, why]); }
-  }
+  checkQ(`gram/${u.id}`, u.q, 6, spell);
   if (spell) norsk.push([`gram/${u.id} tekst`, u.html.replace(/<[^>]+>/g, ' ')]);
   if (spell) greek.push([`gram/${u.id} tekst`, u.html.replace(/<[^>]+>/g, ' ')]);
 }
