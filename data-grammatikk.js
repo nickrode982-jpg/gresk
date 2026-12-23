@@ -94,6 +94,13 @@ ___ καφές είναι ζεστός. | Ο | Η; Το | Kaffen er varm. | κα
 ___ παιδιά παίζουν στον κήπο. | Τα | Οι; Τους | Barna leker i hagen. | Flertall av το παιδί: τα παιδιά.
 ___ φοιτητές διαβάζουν. | Οι | Τα; Τους | Studentene leser. | Subjekt i flertall, hankjønn: οι.
 Ο Νίκος βλέπει ___ φίλους του. | τους | οι; τα | Nikos ser vennene sine. | Objekt i flertall, hankjønn: τους.
+___ θάλασσα είναι ζεστή σήμερα. | Η | Ο; Το | Havet er varmt i dag. | θάλασσα slutter på -α og er hunkjønn: η θάλασσα.
+___ δρόμος είναι κλειστός. | Ο | Η; Το | Veien er stengt. | Ord på -ος er som regel hankjønn: ο δρόμος.
+Διαβάζω ___ εφημερίδα κάθε πρωί. | την | η; τον | Jeg leser avisen hver morgen. | Objekt (akkusativ), hunkjønn: την εφημερίδα.
+Θέλω ___ ποτήρι νερό. | ένα | έναν; μια | Jeg vil ha et glass vann. | ποτήρι er intetkjønn: ένα ποτήρι.
+Πού είναι ___ κλειδιά μου; | τα | οι; τις | Hvor er nøklene mine? | το κλειδί → τα κλειδιά (intetkjønn flertall).
+Περιμένω ___ λεωφορείο. | το | τον; την | Jeg venter på bussen. | λεωφορείο er intetkjønn; akkusativ er også το.
+Βλέπω ___ φίλες μου στην πλατεία. | τις | οι; τα | Jeg ser venninnene mine på torget. | Objekt, hunkjønn flertall: τις.
 `},
 
 {id:'substantiv', lvl:'A2', no:'Substantiv i entall og flertall', el:'Ουσιαστικά', html:`
@@ -137,6 +144,13 @@ ex:`
 Βλέπω τον ___. (ο δρόμος) | δρόμο | δρόμος; δρόμου | Jeg ser veien. | Hankjønn mister -ς i akkusativ.
 Ξέρω τους ___. (οι φοιτητές) | φοιτητές | φοιτητούς; φοιτητή | Jeg kjenner studentene. | Ord på -ης: akkusativ flertall = -ες.
 Αγαπάω τους ___ μου. (οι φίλοι) | φίλους | φίλοι; φίλο | Jeg er glad i vennene mine. | -ος → akkusativ flertall -ους.
+Μια γυναίκα, δύο ___. | γυναίκες | γυναίκας; γυναικοί | En kvinne, to kvinner. | -α → -ες i flertall.
+Ένας άντρας, τρεις ___. | άντρες | άντροι; άντρα | En mann, tre menn. | ο άντρας → οι άντρες.
+Ένα όνομα, πολλά ___. | ονόματα | ονόμες; ονόματοι | Et navn, mange navn. | -μα → -ματα.
+Ένα σπίτι, δύο ___. | σπίτια | σπίτοι; σπίτες | Et hus, to hus. | -ι → -ια.
+Ένας καφές, δύο ___. | καφέδες | καφές; καφέοι | En kaffe, to kaffe. | -ές → -έδες.
+Μια λέξη, πολλές ___. | λέξεις | λέξες; λέξοι | Et ord, mange ord. | -η → -εις.
+Περιμένω τον ___. (ο γιατρός) | γιατρό | γιατρός; γιατρού | Jeg venter på legen. | Akkusativ av -ος: -ο.
 `},
 
 {id:'genitiv', lvl:'A2', no:'Genitiv – eierskap', el:'Η γενική', html:`
@@ -178,6 +192,13 @@ ex:`
 Η αδερφή ___ μένει στο Όσλο. (hans) | του | της; τον | Søsteren hans bor i Oslo. | του = hans, της = hennes.
 Αυτή είναι η τσάντα ___; (din) | σου | σε; εσύ | Er dette vesken din? | σου = din.
 Το γραφείο του ___ είναι στον πρώτο όροφο. (ο διευθυντής) | διευθυντή | διευθυντής; διευθυντών | Direktørens kontor ligger i første etasje. | Hankjønn på -ης: genitiv -η.
+Το χρώμα ___ θάλασσας είναι μπλε. | της | του; των | Fargen på havet er blå. | θάλασσα er hunkjønn → genitiv της.
+Η πόρτα ___ αυτοκινήτου είναι χαλασμένη. | του | της; το | Døra på bilen er ødelagt. | αυτοκίνητο er intetkjønn → genitiv του.
+Ο σκύλος ___ γείτονα γαβγίζει όλη νύχτα. | του | της; τον | Naboens hund bjeffer hele natta. | ο γείτονας → του γείτονα.
+Η γιορτή ___ μητέρας είναι τον Μάιο. | της | του; τη | Morsdagen er i mai. | Genitiv hunkjønn: της μητέρας.
+Το σπίτι ___ είναι κοντά. (deres) | τους | τις; των | Huset deres er i nærheten. | Eiendomsordet står etter substantivet: τους = deres.
+Η τιμή ___ εισιτηρίων ανέβηκε. | των | του; τα | Prisen på billettene har gått opp. | Genitiv flertall er alltid των.
+Πού είναι το παλτό ___; (hennes) | της | του; την | Hvor er kåpen hennes? | της = hennes.
 `},
 
 {id:'adjektiv', lvl:'A2', no:'Adjektiver', el:'Επίθετα', html:`
@@ -213,6 +234,13 @@ ex:`
 Έχουμε ___ δουλειά σήμερα. (πολύς) | πολλή | πολύς; πολλοί | Vi har mye arbeid i dag. | δουλειά er hunkjønn → πολλή.
 Μου αρέσουν τα ___ παπούτσια σου. (μαύρος) | μαύρα | μαύροι; μαύρες | Jeg liker de svarte skoene dine. | παπούτσια er intetkjønn flertall → -α.
 Θέλω το ___ φόρεμα. (μπλε) | μπλε | μπλα; μπλο | Jeg vil ha den blå kjolen. | μπλε bøyes ikke.
+Η θάλασσα είναι πολύ ___ σήμερα. (ήσυχος) | ήσυχη | ήσυχος; ήσυχο | Havet er veldig rolig i dag. | θάλασσα er hunkjønn → -η.
+Αγόρασα δύο ___ βιβλία. (καινούργιος) | καινούργια | καινούργιοι; καινούργιες | Jeg kjøpte to nye bøker. | βιβλία er intetkjønn flertall → -α.
+Οι άντρες είναι ___. (κουρασμένος) | κουρασμένοι | κουρασμένα; κουρασμένες | Mennene er slitne. | Hankjønn flertall → -οι.
+Η σούπα είναι πολύ ___. (ζεστός) | ζεστή | ζεστός; ζεστό | Suppen er veldig varm. | σούπα er hunkjønn.
+Ο ουρανός είναι ___. (γαλάζιος) | γαλάζιος | γαλάζια; γαλάζιο | Himmelen er blå. | ο ουρανός er hankjønn.
+Έχω ___ φίλους στην Ελλάδα. (πολύς) | πολλούς | πολλοί; πολλά | Jeg har mange venner i Hellas. | Objekt, hankjønn flertall: πολλούς.
+Είναι ένα πολύ ___ βιβλίο. (ενδιαφέρων) | ενδιαφέρον | ενδιαφέρων; ενδιαφέρουσα | Det er en veldig interessant bok. | βιβλίο er intetkjønn: ενδιαφέρον.
 `},
 
 {id:'pronomen', lvl:'A2', no:'Personlige pronomen', el:'Προσωπικές αντωνυμίες', html:`
@@ -253,6 +281,13 @@ ___ δίνω το βιβλίο. (til deg) | Σου | Σε; Εσύ | Jeg gir deg 
 Είπες στη Μαρία; – Ναι, ___ το είπα. | της | την; τη | Har du sagt det til Maria? – Ja, jeg har sagt det til henne. | «Til henne» = genitiv της; «det» = akkusativ το.
 Δεν ___ ξέρω. (ham) | τον | του; αυτός | Jeg kjenner ham ikke. | Direkte objekt: τον, foran verbet.
 Εγώ μιλάω ελληνικά, ___ μιλάς νορβηγικά. | εσύ | εσένα; σε | Jeg snakker gresk, du snakker norsk. | Subjekt (framhevet): εσύ.
+Πού είναι η Ελένη; Δεν ___ βλέπω. | τη | τον; της | Hvor er Eleni? Jeg ser henne ikke. | Objekt, hunkjønn: τη(ν).
+Αυτά τα παπούτσια ___ αγόρασα χθες. | τα | τις; τους | Disse skoene kjøpte jeg i går. | παπούτσια er intetkjønn flertall: τα.
+Θα ___ δω αύριο, παιδιά! (dere) | σας | σε; τους | Vi ses i morgen, barn! | σας = dere (objekt).
+Μπορείς να ___ πεις την αλήθεια; (meg) | μου | με; εμένα | Kan du si meg sannheten? | Indirekte objekt: μου.
+___ αγαπάω πολύ. (deg) | Σε | Σου; Εσύ | Jeg elsker deg høyt. | Direkte objekt: σε.
+Ο Νίκος; ___ έδωσα το βιβλίο χθες. (til ham) | Του | Τον; Της | Nikos? Jeg ga ham boka i går. | Indirekte objekt: του.
+Ποιος το έκανε; – ___! (jeg, med trykk) | Εγώ | Εμένα; Μου | Hvem gjorde det? – Jeg! | Subjekt med trykk: εγώ.
 `},
 
 {id:'presens', lvl:'A2', no:'Verb i presens', el:'Ενεστώτας', html:`
@@ -295,6 +330,13 @@ ex:`
 Πού ___ εσείς; (πάω) | πάτε | πάμε; πάνε | Hvor skal dere? | πάω: πάτε.
 Οι φίλοι μου ___ Έλληνες. (είμαι) | είναι | είμαστε; είστε | Vennene mine er grekere. | de → είναι.
 Εσύ ___ από τη Νορβηγία; (είμαι) | είσαι | είναι; είμαι | Er du fra Norge? | εσύ → είσαι.
+Η Μαρία ___ στην τράπεζα. (δουλεύω) | δουλεύει | δουλεύεις; δουλεύουν | Maria jobber i banken. | han/hun: -ει.
+Εσείς ___ πολύ γρήγορα. (μιλάω) | μιλάτε | μιλάμε; μιλάνε | Dere snakker veldig fort. | dere: -άτε.
+Εμείς ___ ελληνικά. (μαθαίνω) | μαθαίνουμε | μαθαίνετε; μαθαίνουν | Vi lærer gresk. | vi: -ουμε.
+Τι ώρα ___ το μάθημα; (αρχίζω) | αρχίζει | αρχίζεις; αρχίζουν | Når begynner timen? | Subjektet er το μάθημα (det): -ει.
+Εσύ ___ τον Νίκο; (ξέρω) | ξέρεις | ξέρει; ξέρουμε | Kjenner du Nikos? | du: -εις.
+Οι γονείς μου ___ στο χωριό. (ζω) | ζουν | ζει; ζεις | Foreldrene mine bor i landsbyen. | ζω: ζω, ζεις, ζει, ζούμε, ζείτε, ζουν.
+Εγώ ___ τηλεόραση κάθε βράδυ. (βλέπω) | βλέπω | βλέπεις; βλέπει | Jeg ser på TV hver kveld. | jeg: -ω.
 `},
 
 {id:'medio', lvl:'A2', no:'Verb på -ομαι og -άμαι', el:'Ρήματα σε -ομαι', html:`
@@ -328,6 +370,12 @@ ex:`
 Πού ___ εμείς; (κάθομαι) | καθόμαστε | κάθονται; κάθεστε | Hvor setter vi oss? | εμείς → -όμαστε.
 Πώς ___ σήμερα; (αισθάνομαι, du) | αισθάνεσαι | αισθάνομαι; αισθάνεται | Hvordan føler du deg i dag? | εσύ → -εσαι.
 Η ταβέρνα ___ «Η θάλασσα». (λέγομαι) | λέγεται | λέγομαι; λέγονται | Tavernaen heter «Havet». | λέγομαι = å hete. Den → λέγεται.
+Πώς ___ εσύ; (λέγομαι) | λέγεσαι | λέγομαι; λέγεται | Hva heter du? | du: -εσαι.
+Οι φίλοι μου ___ στις οκτώ. (έρχομαι) | έρχονται | έρχεται; ερχόμαστε | Vennene mine kommer klokka åtte. | de: -ονται.
+Εσείς ___ τι έγινε; (θυμάμαι) | θυμάστε | θυμόμαστε; θυμούνται | Husker dere hva som skjedde? | dere: -άστε.
+Κάθε πρωί ___ για τη δουλειά στις επτά. (ετοιμάζομαι, jeg) | ετοιμάζομαι | ετοιμάζεται; ετοιμάζεσαι | Hver morgen gjør jeg meg klar til jobben klokka sju. | jeg: -ομαι.
+Ο Γιάννης ___ πολύ γρήγορα. (κουράζομαι) | κουράζεται | κουράζομαι; κουράζονται | Giannis blir veldig fort sliten. | han: -εται.
+Εμείς ___ πολύ που είστε εδώ. (χαίρομαι) | χαιρόμαστε | χαίρονται; χαίρεστε | Vi er veldig glade for at dere er her. | vi: -όμαστε.
 `},
 
 {id:'aorist', lvl:'A2', no:'Fortid (aorist) – regelmessige verb', el:'Αόριστος', html:`
@@ -367,6 +415,13 @@ ex:`
 Χθες ___ όλο το σπίτι. (καθαρίζω, vi) | καθαρίσαμε | καθαρίζουμε; καθάρισα | I går vasket vi hele huset. | vi → καθαρίσαμε.
 Χθες τα παιδιά ___ στην παραλία όλη μέρα. (παίζω) | έπαιξαν | παίζουν; έπαιξε | I går lekte barna på stranden hele dagen. | παίζω → έπαιξα; de → έπαιξαν.
 Ποιος ___ την πόρτα πριν από λίγο; (ανοίγω) | άνοιξε | ανοίγει; άνοιξα | Hvem åpnet døra for litt siden? | -γ- → -ξ-: άνοιξε.
+Χθες ___ τρεις ώρες. (δουλεύω, jeg) | δούλεψα | δουλεύω; θα δουλέψω | I går jobbet jeg i tre timer. | χθες → aorist. -εύω → -εψα.
+Πέρσι ___ στην Κρήτη. (ταξιδεύω, vi) | ταξιδέψαμε | ταξιδεύουμε; θα ταξιδέψουμε | I fjor reiste vi til Kreta. | πέρσι → aorist.
+Χθες ___ ένα καινούργιο κινητό. (αγοράζω, jeg) | αγόρασα | αγοράζω; θα αγοράσω | I går kjøpte jeg en ny mobil. | -άζω → -ασα.
+Χθες το βράδυ η Ελένη ___ μια σούπα. (μαγειρεύω) | μαγείρεψε | μαγειρεύει; μαγείρεψα | I går kveld lagde Eleni en suppe. | hun: -ε.
+Πριν από ένα χρόνο ___ στην Αθήνα. (μετακομίζω, de) | μετακόμισαν | μετακομίζουν; θα μετακομίσουν | For ett år siden flyttet de til Aten. | πριν από → aorist; de: -αν.
+Χθες ___ το παράθυρο γιατί έκανε κρύο. (κλείνω, jeg) | έκλεισα | κλείνω; θα κλείσω | I går lukket jeg vinduet fordi det var kaldt. | κλείνω → έκλεισα.
+Τι ώρα ___ το μάθημα χθες; (τελειώνω) | τελείωσε | τελειώνει; θα τελειώσει | Når sluttet timen i går? | -ώνω → -ωσα.
 `},
 
 {id:'aorist2', lvl:'A2', no:'Uregelmessig fortid', el:'Ανώμαλοι αόριστοι', html:`
@@ -418,6 +473,13 @@ ex:`
 Πού ___ χθες το βράδυ; (είμαι, du) | ήσουν | είσαι; θα είσαι | Hvor var du i går kveld? | είμαι → ήμουν; du → ήσουν.
 Χθες ___ το λεωφορείο για το κέντρο. (παίρνω, vi) | πήραμε | παίρνουμε; θα πάρουμε | I går tok vi bussen til sentrum. | παίρνω → πήρα; vi → πήραμε.
 Πέρσι μου ___ ένα ωραίο δώρο για τα γενέθλιά μου. (δίνω, de) | έδωσαν | δίνουν; θα δώσουν | I fjor ga de meg en fin gave til bursdagen min. | δίνω → έδωσα; de → έδωσαν.
+Χθες ___ στο σπίτι όλη μέρα. (μένω, jeg) | έμεινα | μένω; θα μείνω | I går ble jeg hjemme hele dagen. | μένω → έμεινα.
+Χθες ___ τον Νίκο στην αγορά. (βλέπω, vi) | είδαμε | βλέπουμε; θα δούμε | I går så vi Nikos på torget. | βλέπω → είδα.
+Χθες ___ στο βουνό. (ανεβαίνω, vi) | ανεβήκαμε | ανεβαίνουμε; θα ανεβούμε | I går gikk vi opp på fjellet. | ανεβαίνω → ανέβηκα.
+Πού ___ χθες τα γυαλιά μου; (βάζω, jeg) | έβαλα | βάζω; θα βάλω | Hvor la jeg brillene mine i går? | βάζω → έβαλα.
+Ο Νίκος ___ στο σπίτι στις δέκα χθες. (μπαίνω) | μπήκε | μπαίνει; θα μπει | Nikos gikk inn i huset klokka ti i går. | μπαίνω → μπήκα.
+Χθες ___ από το λεωφορείο στη λάθος στάση. (κατεβαίνω, jeg) | κατέβηκα | κατεβαίνω; θα κατέβω | I går gikk jeg av bussen på feil holdeplass. | κατεβαίνω → κατέβηκα.
+Πέρσι ___ πολλά λεφτά. (βγάζω, vi) | βγάλαμε | βγάζουμε; θα βγάλουμε | I fjor tjente vi mye penger. | βγάζω → έβγαλα; βγάζω λεφτά = å tjene penger.
 `},
 
 {id:'futurum', lvl:'A2', no:'Framtid med θα', el:'Μέλλοντας', html:`
@@ -451,6 +513,13 @@ ex:`
 Θα σου ___ αύριο. (γράφω, én gang) | γράψω | έγραψα; γράψαμε | Jeg skriver til deg i morgen. | θα + aoriststamme uten augment: θα γράψω.
 Θα ___ στις επτά. (φεύγω, vi) | φύγουμε | φύγαμε; έφυγα | Vi drar klokka sju. | φεύγω → θα φύγω; vi → θα φύγουμε.
 Απόψε θα ___ σπίτι. (είμαι, jeg) | είμαι | ήμουν; ήταν | I kveld er jeg hjemme. | θα είμαι.
+Αύριο το πρωί ___ τον γιατρό. (βλέπω, jeg, én gang) | θα δω | θα βλέπω; είδα | I morgen tidlig skal jeg treffe legen. | Én gang → θα + aoriststammen: θα δω.
+Τι ___ αύριο; (κάνω, du) | θα κάνεις | έκανες; κάνατε | Hva skal du gjøre i morgen? | αύριο → θα.
+Αύριο ___ πολλή ζέστη. (κάνει) | θα κάνει | έκανε; έκανα | I morgen blir det veldig varmt. | αύριο → θα κάνει.
+Θα ___ το βιβλίο μέχρι την Παρασκευή. (τελειώνω, jeg) | τελειώσω | τελείωσα; τελειώνεις | Jeg skal bli ferdig med boka innen fredag. | θα + aoriststammen: τελειώσω.
+Το καλοκαίρι θα ___ στη θάλασσα κάθε μέρα. (κολυμπάω, vi, vane) | κολυμπάμε | κολυμπήσουμε; κολυμπήσαμε | Om sommeren skal vi svømme i havet hver dag. | Vane (κάθε μέρα) → θα + presensstammen.
+Πότε θα ___ τα αποτελέσματα; (βγαίνω) | βγουν | βγήκαν; βγαίνετε | Når kommer resultatene? | βγαίνω → θα βγω, θα βγουν.
+Αύριο ___ για την Αθήνα. (φεύγω, de) | θα φύγουν | έφυγαν; φεύγαμε | I morgen reiser de til Aten. | φεύγω → θα φύγω.
 `},
 
 {id:'na', lvl:'A2', no:'Να-setninger (konjunktiv)', el:'Υποτακτική με να', html:`
@@ -480,6 +549,13 @@ ex:`
 Θέλω να ___ μαζί μου. (έρχομαι, du) | έρθεις | έρθω; ήρθες | Jeg vil at du skal bli med meg. | Annen person → να έρθεις = at du kommer.
 Σταμάτησα ___ πριν από δύο χρόνια. (καπνίζω) | να καπνίζω | να καπνίσω; κάπνισα | Jeg sluttet å røyke for to år siden. | σταματάω να + presensstammen.
 Μην ξεχάσεις ___ ψωμί! (αγοράζω, du) | να αγοράσεις | να αγοράσω; αγόρασες | Ikke glem å kjøpe brød! | Du skal kjøpe: να αγοράσεις.
+Πρέπει ___ πιο πολύ. (διαβάζω, du, vane) | να διαβάζεις | διαβάζεις; διάβασες | Du må lese mer. | Vane → να + presensstammen.
+Θέλω να ___ στη Μαρία. (τηλεφωνώ, jeg, én gang) | τηλεφωνήσω | τηλεφωνήσει; τηλεφώνησα | Jeg vil ringe til Maria. | Én gang → να + aoriststammen.
+Μπορώ να ___ ένα ποτήρι νερό; (έχω) | έχω | είχα; έχεις | Kan jeg få et glass vann? | έχω har bare én form etter να.
+Άρχισα ___ ελληνικά πέρσι. (μαθαίνω) | να μαθαίνω | να μάθω; έμαθα | Jeg begynte å lære gresk i fjor. | Etter αρχίζω og σταματάω: να + presensstammen.
+Θέλετε να ___ μαζί; (τρώω, vi) | φάμε | φάγαμε; φας | Skal vi spise sammen? | τρώω → να φάω, να φάμε.
+Ήθελα να σε ___ για το δώρο. (ευχαριστώ, jeg) | ευχαριστήσω | ευχαρίστησα; ευχαριστήσεις | Jeg ville takke deg for gaven. | να + aoriststammen.
+Δεν ξέρω τι να ___. (κάνω, jeg) | κάνω | έκανα; κάνεις | Jeg vet ikke hva jeg skal gjøre. | τι να κάνω = hva skal jeg gjøre.
 `},
 
 {id:'imperativ', lvl:'A2', no:'Imperativ', el:'Προστακτική', html:`
@@ -524,6 +600,13 @@ ___ μου την αλήθεια! (λέω, du) | Πες | Πείτε; Λες | S
 ___ το λεωφορείο, είναι πιο γρήγορο. (παίρνω, du) | Πάρε | Πάρτε; Παίρνω | Ta bussen, det går fortere. | παίρνω → πάρε (du).
 Παιδιά, ___! Το φαγητό είναι έτοιμο. (τρώω) | φάτε | φάε; τρως | Spis, barn! Maten er klar. | Flere personer → φάτε.
 ___ ευθεία και στρίψτε δεξιά. (πηγαίνω, høflig) | Πηγαίνετε | Πήγαινε; Πάμε | Gå rett fram og ta til høyre. | Høflig, som στρίψτε → πηγαίνετε.
+___ την πόρτα, σε παρακαλώ. (κλείνω, du) | Κλείσε | Κλείστε; Κλείνω | Lukk døra, er du snill. | du: aoriststamme + -ε.
+___ λίγο, παρακαλώ. (περιμένω, høflig) | Περιμένετε | Περίμενε; Περιμένω | Vent litt, er du snill. | Høflig/flertall: -ετε.
+___ με, σε παρακαλώ! (ακούω, du) | Άκου | Ακούστε; Ακούω | Hør på meg, er du snill! | ακούω → άκου (du), ακούστε (dere).
+Μη ___ τόσο γρήγορα! (μιλάω, du) | μιλάς | μίλα; μιλήσει | Ikke snakk så fort! | Etter μη(ν): vanlig verbform, ikke imperativ.
+___ στο σπίτι πριν από τις δέκα! (γυρίζω, du) | Γύρισε | Γυρίζω; Γύρισα | Kom hjem før klokka ti! | γυρίζω → γύρισε.
+___ τα χέρια σας, παιδιά! (πλένω) | Πλύντε | Πλύνε; Πλένω | Vask hendene, barn! | Flere personer: πλύντε.
+___ μου ένα μήνυμα όταν φτάσεις. (στέλνω, du) | Στείλε | Στείλτε; Στέλνω | Send meg en melding når du kommer fram. | στέλνω → στείλε.
 `},
 
 {id:'aresei', lvl:'A2', no:'«Μου αρέσει» – å like og å savne', el:'Μου αρέσει', html:`
@@ -554,6 +637,12 @@ ___ αρέσει να ταξιδεύουμε. (oss) | Μας | Εμείς; Σα�
 Στον Νίκο ___ οι ταινίες δράσης. | αρέσουν | αρέσει; αρέσω | Nikos liker actionfilmer. | οι ταινίες er flertall → αρέσουν.
 Μου ___ η Ελλάδα. (savne) | λείπει | λείπεις; λείπουν | Jeg savner Hellas. | η Ελλάδα er entall → λείπει.
 ___ αρέσει το σπίτι σου. (meg) | Μου | Με; Εγώ | Jeg liker huset ditt. | Genitiv: μου.
+Σας ___ η Ελλάδα; | αρέσει | αρέσουν; αρέσετε | Liker dere Hellas? | Ελλάδα er entall → αρέσει.
+Δεν μου ___ οι αράχνες. | αρέσουν | αρέσει; αρέσω | Jeg liker ikke edderkopper. | Flertall → αρέσουν.
+___ αρέσει το ποδόσφαιρο. (ham) | Του | Τον; Αυτός | Han liker fotball. | Den som liker, står i genitiv: του.
+Τους ___ πολύ τα ταξίδια στα νησιά. | αρέσουν | αρέσει; αρέσουμε | De liker turer til øyene veldig godt. | τα ταξίδια er flertall → αρέσουν.
+Πέρσι μας ___ πολύ τα νησιά. | άρεσαν | άρεσε; αρέσουν | I fjor likte vi øyene veldig godt. | Fortid, flertall → άρεσαν.
+Μας ___ πολύ η Νορβηγία. (savne) | λείπει | λείπουν; λείπουμε | Vi savner Norge veldig. | Det man savner, er subjekt: η Νορβηγία → λείπει.
 `},
 
 {id:'imperfektum', lvl:'B1', no:'Imperfektum – vedvarende fortid', el:'Παρατατικός', html:`
@@ -587,6 +676,13 @@ ___ τηλεόραση όταν χτύπησε το τηλέφωνο. (βλέπ�
 Τότε, κάθε πρωί ___ καφέ με τη μητέρα μου. (πίνω, jeg) | έπινα | ήπια; πίνω | På den tiden drakk jeg kaffe med moren min hver morgen. | Vane → imperfektum: έπινα.
 Τι ___ όταν σε πήρα τηλέφωνο; (κάνω, du) | έκανες | κάνεις; έκανα | Hva holdt du på med da jeg ringte deg? | Du → έκανες.
 Δεν ___ ότι είσαι εδώ! (ξέρω, jeg) | ήξερα | ξέρεις; ήξερες | Jeg visste ikke at du var her! | ξέρω har bare imperfektum i fortid: ήξερα.
+Όταν ήμασταν μικροί, κάθε καλοκαίρι ___ στη θάλασσα. (κολυμπάω, vi) | κολυμπούσαμε | κολυμπήσαμε; κολυμπάμε | Da vi var små, svømte vi i havet hver sommer. | Vane i fortiden → imperfektum.
+Ενώ ___ το φαγητό, χτύπησε το κουδούνι. (μαγειρεύω, jeg) | μαγείρευα | μαγείρεψα; μαγειρεύω | Mens jeg lagde maten, ringte det på døra. | Pågående handling (ενώ) → imperfektum.
+Παλιά ο παππούς μου ___ ψαράς. (είμαι) | ήταν | είναι; θα είναι | Før var bestefaren min fisker. | παλιά → fortid: ήταν.
+Το μωρό ___ συνέχεια, ενώ εμείς προσπαθούσαμε να κοιμηθούμε. (κλαίω) | έκλαιγε | έκλαψε; κλαίει | Babyen gråt hele tiden mens vi prøvde å sove. | Pågående (συνέχεια) → imperfektum: έκλαιγε.
+Τι ώρα ___ συνήθως όταν δούλευες στην τράπεζα; (ξυπνάω, du) | ξυπνούσες | ξύπνησες; ξυπνάς | Når våknet du vanligvis da du jobbet i banken? | συνήθως i fortiden → imperfektum.
+Δεν ___ να έρθω, γι' αυτό έμεινα σπίτι. (θέλω, jeg) | ήθελα | θέλω; θα θέλω | Jeg ville ikke komme, derfor ble jeg hjemme. | θέλω → ήθελα.
+Όταν ζούσαμε στην Αθήνα, ___ κάθε μέρα με το μετρό. (ταξιδεύω, vi) | ταξιδεύαμε | ταξιδέψαμε; ταξιδεύουμε | Da vi bodde i Aten, reiste vi med T-banen hver dag. | Vane (κάθε μέρα) i fortiden → imperfektum.
 `},
 
 {id:'komparativ', lvl:'B1', no:'Komparativ og superlativ', el:'Παραθετικά', html:`
@@ -623,6 +719,13 @@ ex:`
 Ο χειμώνας στη Νορβηγία είναι ___ από ό,τι στην Ελλάδα. (κρύος) | πιο κρύος | πιο κρύα; πιο κρύο | Vinteren i Norge er kaldere enn i Hellas. | ο χειμώνας er hankjønn → πιο κρύος.
 Αυτή είναι η ___ μέρα της ζωής μου! (καλός) | καλύτερη | πιο καλύτερη; καλύτερος | Dette er den beste dagen i livet mitt! | η μέρα er hunkjønn → η καλύτερη.
 Θέλω ___ ψωμί, παρακαλώ. (πολύς) | περισσότερο | πιο πολύς; πιο πολλή | Jeg vil gjerne ha mer brød. | το ψωμί er intetkjønn → περισσότερο.
+Το τρένο είναι ___ από το λεωφορείο. (γρήγορος) | πιο γρήγορο | πιο γρήγορος; πιο γρήγορη | Toget er raskere enn bussen. | τρένο er intetkjønn.
+Η Μαρία είναι ___ από την αδερφή της. (μικρός) | μικρότερη | μικρότερος; πιο μικρός | Maria er yngre enn søsteren sin. | Hunkjønn: μικρότερη.
+Αυτό είναι το ___ εστιατόριο της πόλης. (ακριβός) | πιο ακριβό | πιο ακριβός; ακριβότερος | Dette er den dyreste restauranten i byen. | Superlativ: το πιο + adjektiv.
+Μιλάς ελληνικά ___ από μένα. (καλά) | καλύτερα | καλύτερος; πιο καλός | Du snakker gresk bedre enn meg. | Adverb: καλά → καλύτερα.
+Η ζωή στο χωριό είναι ___ από τη ζωή στην πόλη. (ήσυχος) | πιο ήσυχη | πιο ήσυχος; πιο ήσυχο | Livet i landsbyen er roligere enn livet i byen. | ζωή er hunkjønn.
+Ο Νίκος είναι ο ___ φίλος μου. (καλός) | καλύτερος | πιο καλύτερος; καλύτερη | Nikos er min beste venn. | καλός → καλύτερος. Aldri «πιο καλύτερος».
+Σήμερα κάνει ___ κρύο από χθες. (πολύ) | περισσότερο | πιο πολύς; περισσότερος | Det er kaldere i dag enn i går. | Mer av noe: περισσότερο.
 `},
 
 {id:'preposisjoner', lvl:'B1', no:'Preposisjoner', el:'Προθέσεις', html:`
@@ -671,6 +774,13 @@ ex:`
 Το μουσείο είναι ανοιχτό ___ τις πέντε. | μέχρι | με; για | Museet er åpent til klokka fem. | «til (tid)» = μέχρι.
 Θα έρθω ___ οκτώ. | στις | στους; στα | Jeg kommer klokka åtte. | Klokkeslett er hunkjønn (η ώρα) → στις.
 Αύριο φεύγουμε ___ Κρήτη. | για την | στον; με τον | I morgen reiser vi til Kreta. | φεύγω για = reise til.
+Το βιβλίο είναι ___ τσάντα μου. | μέσα στην | μέσα στον; μέσα με | Boka er i veska mi. | μέσα σε = inni; τσάντα er hunkjønn.
+Έμεινα στην Κρήτη ___ δύο εβδομάδες. | για | σε; από | Jeg var på Kreta i to uker. | για = i (om tidsrom).
+Δουλεύω ___ τις εννιά μέχρι τις πέντε. | από | σε; για | Jeg jobber fra ni til fem. | από … μέχρι = fra … til.
+Ήρθα ___ αεροπλάνο. | με | σε; για | Jeg kom med fly. | με = med (transportmiddel).
+Κάθομαι δίπλα ___ παράθυρο. | στο | στον; από | Jeg sitter ved vinduet. | δίπλα σε = ved siden av.
+Θα σε περιμένω έξω ___ το σινεμά. | από | σε; με | Jeg venter på deg utenfor kinoen. | έξω από = utenfor.
+Πάμε ___ παραλία; | στην | στο; στον | Skal vi dra til stranda? | σε + την = στην.
 `},
 
 {id:'perfektum', lvl:'B1', no:'Perfektum og pluskvamperfektum', el:'Παρακείμενος και υπερσυντέλικος', html:`
@@ -706,6 +816,12 @@ ex:`
 Έχουμε ___ τρεις φορές στην Ελλάδα. (πάω) | πάει | πάμε; πήγαμε | Vi har vært i Hellas tre ganger. | έχω + πάει.
 Δεν έχω ___ ακόμα. (τελειώνω) | τελειώσει | τελείωσα; τελειώνω | Jeg er ikke ferdig ennå. | έχω + τελειώσει.
 Έχεις ___ με τη Μαρία; (μιλάω) | μιλήσει | μίλησες; μιλάς | Har du snakket med Maria? | έχω + μιλήσει.
+Έχεις ___ ποτέ ελληνικό καφέ; (πίνω) | πιει | πιεις; ήπιες | Har du noen gang drukket gresk kaffe? | έχω + πιει.
+Δεν έχουμε ___ ακόμα. (φτάνω) | φτάσει | φτάσουμε; φτάσαμε | Vi har ikke kommet fram ennå. | Etter έχω står alltid samme form: φτάσει.
+Η Μαρία έχει ___ σε πολλές χώρες. (ταξιδεύω) | ταξιδέψει | ταξίδεψε; ταξιδεύει | Maria har reist i mange land. | έχει + ταξιδέψει.
+Έχετε ___ τι θα πάρετε; (αποφασίζω) | αποφασίσει | αποφασίσετε; αποφασίσατε | Har dere bestemt dere for hva dere skal ta? | έχετε + αποφασίσει.
+Όταν τον πήρα τηλέφωνο, είχε ήδη ___. (φεύγω) | φύγει | φύγε; έφυγε | Da jeg ringte ham, hadde han allerede gått. | Pluskvamperfektum: είχε + φύγει.
+Έχεις ___ ποτέ στη Θεσσαλονίκη; (ζω) | ζήσει | ζεις; έζησες | Har du noen gang bodd i Thessaloniki? | ζω → έχω ζήσει.
 `},
 
 {id:'mediopassiv', lvl:'B1', no:'Fortid og framtid av -ομαι-verb', el:'Αόριστος σε -ηκα', html:`
@@ -747,6 +863,13 @@ ___ πολύ που σε είδα! (χαίρομαι, jeg) | Χάρηκα | Χά
 Πότε ___; (γεννιέμαι, du) | γεννήθηκες | γεννιέσαι; γεννήθηκα | Når er du født? | Gresk bruker fortid: γεννήθηκες.
 Χθες ___ πολύ στη δουλειά. (κουράζομαι, jeg) | κουράστηκα | κουράζομαι; κουράστηκε | I går ble jeg veldig sliten på jobben. | Fortid, jeg → κουράστηκα.
 Άσε με να το ___ λίγο. (σκέφτομαι, jeg) | σκεφτώ | σκέφτηκα; σκέφτομαι | La meg tenke litt på det. | να + σκεφτώ.
+Χθες ___ με τη Μαρία στο κέντρο. (συναντιέμαι, vi) | συναντηθήκαμε | συναντιόμαστε; θα συναντηθούμε | I går møtte vi Maria i sentrum. | Aorist av -ιέμαι: -ήθηκα, vi: -ηθήκαμε.
+Αυτό το βιβλίο ___ πριν από πολλά χρόνια. (γράφομαι) | γράφτηκε | γράφεται; θα γραφτεί | Denne boka ble skrevet for mange år siden. | Passiv aorist: γράφτηκε = ble skrevet.
+Χθες ___ πολύ με τον αδερφό μου. (τσακώνομαι, jeg) | τσακώθηκα | τσακώνομαι; θα τσακωθώ | I går kranglet jeg mye med broren min. | -ώνομαι → -ώθηκα.
+Το σπίτι θα ___ του χρόνου. (πουλιέμαι) | πουληθεί | πουλήθηκε; πουλιέται | Huset skal selges neste år. | θα + πουληθεί.
+Πού ___ η γάτα; Δεν τη βρίσκω! (εξαφανίζομαι) | εξαφανίστηκε | εξαφανίστηκα; θα εξαφανιστεί | Hvor ble det av katten? Jeg finner den ikke! | -ίζομαι → -ίστηκα.
+Ο Νίκος ___ γιατρός πέρσι. (γίνομαι) | έγινε | γίνεται; θα γίνει | Nikos ble lege i fjor. | γίνομαι → έγινα.
+Πρέπει να ___ πριν φύγουμε. (ετοιμάζομαι, vi) | ετοιμαστούμε | ετοιμαστήκαμε; ετοιμάζεστε | Vi må gjøre oss klare før vi drar. | να + ετοιμαστούμε.
 `},
 
 {id:'relativ', lvl:'B1', no:'Spørreord og relativsetninger', el:'Ερωτηματικά και αναφορικά', html:`
@@ -781,6 +904,13 @@ ___ είναι αυτή η κοπέλα; | Ποια | Ποιος; Ποιο | Hve
 Η γυναίκα, ___ μιλάει με τον Νίκο, είναι η αδερφή μου. | η οποία | ο οποίος; το οποίο | Kvinnen som snakker med Nikos, er søsteren min. | γυναίκα er hunkjønn → η οποία.
 Το σπίτι στο ___ μένω είναι παλιό. | οποίο | οποία; οποίος | Huset jeg bor i, er gammelt. | σπίτι er intetkjønn → στο οποίο.
 Ρώτησα ___ είναι η στάση. | πού | που; ποιος | Jeg spurte hvor holdeplassen er. | Indirekte spørsmål beholder aksenten: πού.
+Η κοπέλα ___ γνώρισα χθες είναι από την Κρήτη. | που | πού; ποια | Jenta jeg ble kjent med i går, er fra Kreta. | που (uten aksent) = som.
+___ κοστίζει αυτό; | Πόσο | Πότε; Ποιος | Hvor mye koster dette? | πόσο = hvor mye.
+___ θα έρθεις; Στις πέντε; | Πότε | Πού; Πόσο | Når kommer du? Klokka fem? | πότε = når.
+Αυτός είναι ο άντρας ___ σου μίλησα. | για τον οποίο | για την οποία; για το οποίο | Dette er mannen jeg fortalte deg om. | ο άντρας → ο οποίος, etter για: τον οποίο.
+Ξέρεις ___ είναι ο σταθμός; | πού | που; ποιος | Vet du hvor stasjonen er? | Spørrende πού (med aksent) = hvor.
+___ από τα δύο φορέματα θέλεις; | Ποιο | Ποια; Ποιος | Hvilken av de to kjolene vil du ha? | φόρεμα er intetkjønn: ποιο.
+Η πόλη ___ γεννήθηκα είναι κοντά στη θάλασσα. | όπου | πού; ποια | Byen der jeg ble født, ligger nær havet. | όπου = der (hvor), om sted.
 `},
 
 {id:'betingelse', lvl:'B1', no:'Hvis-setninger (αν)', el:'Υποθετικοί λόγοι', html:`
@@ -815,6 +945,12 @@ ___ έναν καφέ, παρακαλώ. (θέλω, jeg, høflig) | Θα ήθε�
 Αν δεν ___ τόσο αργά, θα είχαμε προλάβει το τρένο. (ξυπνάω, vi) | είχαμε ξυπνήσει | ξυπνήσουμε; ξυπνάμε | Hvis vi ikke hadde våknet så sent, hadde vi rukket toget. | Uvirkelig fortid → αν + pluskvamperfektum.
 Αν ___ τη Μαρία, πες της ότι τη χαιρετάω. (βλέπω, du) | δεις | δω; θα δεις | Hvis du ser Maria, si at jeg hilser. | Mulig betingelse, du → αν δεις.
 Θα ___ ευχαρίστως, αλλά δεν μπορώ. (έρχομαι, jeg) | ερχόμουν | έρθω; ήρθα | Jeg skulle gjerne kommet, men jeg kan ikke. | Uvirkelig → θα + imperfektum: θα ερχόμουν.
+Αν ___ νωρίς, θα πάμε για καφέ. (τελειώνω, jeg) | τελειώσω | τελείωσα; θα τελειώσω | Hvis jeg blir ferdig tidlig, går vi på kafé. | Framtid: αν + aoriststammen (uten θα).
+Αν ___ πιο κοντά, θα σε έβλεπα πιο συχνά. (μένω, du) | έμενες | μείνεις; θα μείνεις | Hvis du bodde nærmere, ville jeg sett deg oftere. | Tenkt situasjon: αν + imperfektum.
+Αν ___ στην Αθήνα, πάρε με τηλέφωνο! (έρχομαι, du) | έρθεις | ερχόσουν; ήρθα | Hvis du kommer til Aten, så ring meg! | Framtid: αν + έρθεις.
+Τι θα έκανες αν ___ το λαχείο; (κερδίζω, du) | κέρδιζες | κερδίσεις; κέρδισα | Hva ville du gjort hvis du vant i lotto? | Tenkt situasjon: αν + imperfektum.
+Αν δεν ___ το λεωφορείο, θα πάρουμε ταξί. (έρχομαι) | έρθει | ερχόταν; ήρθαμε | Hvis bussen ikke kommer, tar vi taxi. | Framtid: αν + έρθει.
+Θα σε ___ αν μπορούσα. (βοηθάω) | βοηθούσα | βοηθήσω; βοήθησα | Jeg ville hjulpet deg hvis jeg kunne. | θα + imperfektum = ville.
 `},
 
 {id:'gerundium', lvl:'B1', no:'Gerundium (-οντας / -ώντας)', el:'Μετοχή σε -οντας', html:`
@@ -844,5 +980,11 @@ ___ στον δρόμο, είδα τη Μαρία. (περπατάω) | Περπ
 ___ τον καφέ μου, διαβάζω την εφημερίδα. (πίνω) | Πίνοντας | Πίνω; Ήπια | Mens jeg drikker kaffen min, leser jeg avisen. | A-verb → -οντας.
 Μιλούσε στο τηλέφωνο ___. (οδηγώ) | οδηγώντας | οδηγεί; οδήγησε | Han snakket i telefonen mens han kjørte. | B-verb → -ώντας.
 Ήρθε ___. (τρέχω) | τρέχοντας | έτρεξε; τρέχει | Hun kom løpende. | τρέχω → τρέχοντας.
+Έμαθε να μαγειρεύει ___ τη γιαγιά του. (βλέπω) | βλέποντας | βλέπει; είδε | Han lærte å lage mat ved å se på bestemoren sin. | βλέπω → βλέποντας.
+___ τα νέα, η Μαρία άρχισε να κλαίει. (ακούω) | Ακούγοντας | Ακούει; Άκουσε | Da Maria hørte nyhetene, begynte hun å gråte. | ακούω → ακούγοντας.
+Ο Νίκος μπήκε στο δωμάτιο ___. (χαμογελάω) | χαμογελώντας | χαμογελάει; χαμογέλασε | Nikos kom smilende inn i rommet. | B-verb → -ώντας.
+___ πολύ, θα μάθεις γρήγορα. (διαβάζω) | Διαβάζοντας | Διαβάζεις; Διάβασες | Ved å lese mye lærer du fort. | A-verb → -οντας.
+___ από το σπίτι, είδα ότι έβρεχε. (βγαίνω) | Βγαίνοντας | Βγαίνω; Βγήκα | Da jeg gikk ut av huset, så jeg at det regnet. | βγαίνω → βγαίνοντας.
+Ο Γιάννης πέρασε όλο το απόγευμα ___ στο τηλέφωνο. (μιλάω) | μιλώντας | μιλάει; μίλησε | Giannis tilbrakte hele ettermiddagen med å snakke i telefonen. | μιλάω → μιλώντας.
 `}
 ];

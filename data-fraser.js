@@ -263,6 +263,90 @@ window.FRASER = [
 Είναι σωστό; | Er det riktig? |
 Κατάλαβα! | Skjønner! | ordrett: «jeg forsto»
 `},
+{id:'hjemme', no:'Hjemme og på besøk', el:'Στο σπίτι και σε φίλους', w:`
+Καλώς σας βρήκα! | Takk, så hyggelig å være her! | fast svar på «Καλώς ήρθατε!»; ordrett: «godt å finne dere»
+Πέρασε μέσα! | Kom inn! | høflig: Περάστε μέσα!
+Κάτσε, σε παρακαλώ. | Vær så god, sett deg. |
+Να σε κεράσω κάτι; | Kan jeg by deg på noe? | κερνάω = å by på, å spandere
+Νιώσε σαν στο σπίτι σου. | Føl deg som hjemme. |
+Να σου βάλω κι άλλο; | Skal jeg gi deg litt mer? | om mat
+Όχι, ευχαριστώ, χόρτασα. | Nei takk, jeg er mett. |
+Ευχαριστώ για τη φιλοξενία! | Takk for gjestfriheten! |
+Πρέπει να φύγω, είναι αργά. | Jeg må gå, det er sent. |
+Να ξανάρθεις! | Du må komme igjen! |
+Να προσέχεις! | Ta vare på deg selv! | også: Pass på!
+`},
+{id:'jobb', no:'På jobben', el:'Στη δουλειά', w:`
+Δουλεύω σε ένα γραφείο. | Jeg jobber på et kontor. |
+Δουλεύω με βάρδιες. | Jeg jobber skift. |
+Έχω πολλή δουλειά σήμερα. | Jeg har mye å gjøre i dag. |
+Έχουμε σύσκεψη στις δέκα. | Vi har møte klokka ti. |
+Μπορούμε να το συζητήσουμε αύριο; | Kan vi diskutere det i morgen? |
+Θα σου στείλω ένα email. | Jeg sender deg en e-post. |
+Πότε είναι η προθεσμία; | Når er fristen? |
+Παίρνω άδεια την επόμενη εβδομάδα. | Jeg tar fri neste uke. |
+Είμαι άρρωστος σήμερα, δεν θα έρθω. | Jeg er syk i dag, så jeg kommer ikke. | en kvinne sier: άρρωστη
+Ψάχνω δουλειά. | Jeg leter etter jobb. |
+Έκανα αίτηση για μια θέση. | Jeg har søkt på en stilling. |
+Πόσες ώρες δουλεύεις την εβδομάδα; | Hvor mange timer jobber du i uka? |
+Ο μισθός δεν είναι κακός. | Lønna er ikke dårlig. |
+`},
+{id:'nod', no:'Problemer og nødsituasjoner', el:'Προβλήματα και έκτακτη ανάγκη', w:`
+Καλέστε την αστυνομία! | Ring politiet! | til flere eller høflig
+Έγινε ένα ατύχημα. | Det har skjedd en ulykke. |
+Έχασα το πορτοφόλι μου. | Jeg har mistet lommeboka mi. |
+Μου έκλεψαν την τσάντα. | Noen har stjålet veska mi. | ordrett: «de stjal veska mi»
+Χάλασε το αυτοκίνητο. | Bilen har gått i stykker. |
+Δεν έχει ζεστό νερό. | Det er ikke noe varmt vann. |
+Πού είναι το πιο κοντινό νοσοκομείο; | Hvor er nærmeste sykehus? |
+Είναι επείγον! | Det haster! |
+Μπορείτε να με βοηθήσετε, παρακαλώ; | Kan du hjelpe meg, er du snill? | høflig form
+Πού είναι η πρεσβεία της Νορβηγίας; | Hvor er Norges ambassade? |
+Ο αριθμός έκτακτης ανάγκης είναι το 112. | Nødnummeret er 112. |
+Πήρα λάθος λεωφορείο. | Jeg tok feil buss. |
+`},
+{id:'bank', no:'I banken og på posten', el:'Στην τράπεζα και στο ταχυδρομείο', w:`
+Θέλω να ανοίξω λογαριασμό. | Jeg vil åpne en konto. |
+Θα ήθελα να αλλάξω χρήματα. | Jeg vil gjerne veksle penger. |
+Ποια είναι η ισοτιμία; | Hva er valutakursen? |
+Η κάρτα μου δεν λειτουργεί. | Kortet mitt virker ikke. |
+Θέλω να στείλω αυτό το δέμα στη Νορβηγία. | Jeg vil sende denne pakken til Norge. |
+Πόσο κάνει ένα γραμματόσημο για τη Νορβηγία; | Hva koster et frimerke til Norge? |
+Σε πόσες μέρες θα φτάσει; | Hvor mange dager tar det før den kommer fram? |
+Πρέπει να συμπληρώσετε αυτό το έντυπο. | Du må fylle ut dette skjemaet. | høflig form
+Υπογράψτε εδώ, παρακαλώ. | Skriv under her, takk. |
+Πάρτε αριθμό προτεραιότητας. | Ta en kølapp. |
+Ποιος είναι ο επόμενος; | Hvem er nestemann? |
+`},
+{id:'diskusjon', no:'Diskutere og argumentere (B1)', el:'Συζήτηση', w:`
+Από τη μία πλευρά … από την άλλη … | På den ene siden … på den andre siden … |
+Συμφωνώ απόλυτα. | Jeg er helt enig. |
+Δεν συμφωνώ καθόλου. | Jeg er ikke enig i det hele tatt. |
+Έχεις δίκιο, αλλά … | Du har rett, men … |
+Εξαρτάται. | Det kommer an på. |
+Για παράδειγμα, … | For eksempel … |
+Το πρόβλημα είναι ότι … | Problemet er at … |
+Το σημαντικό είναι ότι … | Det viktige er at … |
+Πρώτα απ' όλα, … | Først og fremst … |
+Με άλλα λόγια, … | Med andre ord … |
+Τι εννοείς; | Hva mener du? |
+Θα μπορούσες να το εξηγήσεις; | Kunne du forklare det? |
+Καταλαβαίνω τι λες, αλλά … | Jeg forstår hva du sier, men … |
+Συμφωνώ μαζί σου μέχρι ενός σημείου. | Jeg er enig med deg et stykke på vei. |
+`},
+{id:'planer', no:'Invitasjoner og planer', el:'Προσκλήσεις και σχέδια', w:`
+Θέλεις να βγούμε απόψε; | Har du lyst til å gå ut i kveld? |
+Πάμε για ποτό; | Skal vi ta en drink? |
+Έχω γενέθλια την Παρασκευή. Θα έρθεις; | Jeg har bursdag på fredag. Kommer du? |
+Με μεγάλη χαρά! | Veldig gjerne! | ordrett: «med stor glede»
+Δυστυχώς δεν μπορώ, έχω κανονίσει κάτι άλλο. | Dessverre kan jeg ikke, jeg har avtalt noe annet. |
+Ίσως άλλη φορά. | Kanskje en annen gang. |
+Τι ώρα να έρθω; | Når skal jeg komme? |
+Να φέρω κάτι; | Skal jeg ta med noe? |
+Πού θα βρεθούμε; | Hvor skal vi møtes? |
+Ας βρεθούμε έξω από τον σταθμό. | La oss møtes utenfor stasjonen. |
+Κανονίσαμε! | Da er det avtalt! |
+`},
 {id:'tekst-familie', text:true, no:'Lesetekst: Familien min (A2)', el:'Η οικογένειά μου', w:`
 Με λένε Ελένη και είμαι τριάντα δύο χρονών. | Jeg heter Eleni og er trettito år.
 Μένω στη Θεσσαλονίκη με τον άντρα μου, τον Γιάννη, και την κόρη μας, τη Σοφία. | Jeg bor i Thessaloniki sammen med mannen min, Giannis, og datteren vår, Sofia.
@@ -317,5 +401,60 @@ window.FRASER = [
 Οι Έλληνες, αντίθετα, τρώνε το βραδινό τους πολύ αργά, συχνά μετά τις εννιά. | Grekerne, derimot, spiser middag veldig sent, ofte etter klokka ni.
 Και οι δύο λαοί αγαπούν τη φύση και τη θάλασσα. | Begge folkene er glade i naturen og havet.
 Αν μπορούσα, θα περνούσα τον χειμώνα στην Κρήτη και το καλοκαίρι στη Νορβηγία! | Hvis jeg kunne, ville jeg tilbrakt vinteren på Kreta og sommeren i Norge!
+`},
+{id:'tekst-mat', text:true, no:'Lesetekst: Gresk mat (A2)', el:'Η ελληνική κουζίνα', w:`
+Η ελληνική κουζίνα είναι πολύ γνωστή σε όλο τον κόσμο. | Det greske kjøkkenet er kjent over hele verden.
+Οι Έλληνες τρώνε πολλά λαχανικά, όσπρια και ψάρι. | Grekerne spiser mye grønnsaker, belgfrukter og fisk.
+Το ελαιόλαδο χρησιμοποιείται σχεδόν σε κάθε φαγητό. | Olivenolje brukes i nesten all mat.
+Το μεσημεριανό είναι συνήθως το κύριο γεύμα της ημέρας. | Lunsjen er vanligvis dagens hovedmåltid.
+Πολλοί τρώνε μεσημεριανό στις δύο ή στις τρεις. | Mange spiser lunsj klokka to eller tre.
+Το βράδυ οι Έλληνες τρώνε αργά, συχνά μετά τις εννιά. | Om kvelden spiser grekerne sent, ofte etter klokka ni.
+Στην ταβέρνα παραγγέλνουν πολλά πιάτα για όλο το τραπέζι. | På tavernaen bestiller de mange retter til hele bordet.
+Έτσι όλοι δοκιμάζουν απ' όλα. | Slik får alle smake litt av alt.
+Στο τέλος ο σερβιτόρος φέρνει συχνά γλυκό ή φρούτα, κερασμένα. | Til slutt kommer servitøren ofte med dessert eller frukt, på huset.
+`},
+{id:'tekst-lege', text:true, no:'Lesetekst: Hos legen (A2–B1)', el:'Στον γιατρό', w:`
+Χθες το πρωί ξύπνησα με πυρετό και πονόλαιμο. | I går morges våknet jeg med feber og sår hals.
+Πήρα τηλέφωνο στο ιατρείο και έκλεισα ραντεβού για το απόγευμα. | Jeg ringte legekontoret og bestilte time til ettermiddagen.
+Ο γιατρός με εξέτασε και μου είπε ότι έχω ίωση. | Legen undersøkte meg og sa at jeg har en virusinfeksjon.
+Μου έγραψε ένα σιρόπι για τον βήχα και κάτι για τον πυρετό. | Han skrev ut hostesaft og noe mot feberen.
+«Να πίνετε πολλά υγρά και να μείνετε στο κρεβάτι δύο-τρεις μέρες», μου είπε. | «Drikk mye væske og hold deg i sengen i to–tre dager», sa han.
+Μετά πήγα στο φαρμακείο δίπλα στο ιατρείο. | Etterpå gikk jeg på apoteket ved siden av legekontoret.
+Ο φαρμακοποιός μου εξήγησε πώς να παίρνω τα φάρμακα. | Farmasøyten forklarte meg hvordan jeg skulle ta medisinene.
+Σήμερα νιώθω λίγο καλύτερα. | I dag føler jeg meg litt bedre.
+`},
+{id:'tekst-jobb', text:true, no:'Lesetekst: Den første arbeidsdagen (B1)', el:'Η πρώτη μέρα στη δουλειά', w:`
+Τον περασμένο μήνα βρήκα δουλειά σε ένα ξενοδοχείο στη Ρόδο. | Forrige måned fikk jeg jobb på et hotell på Rhodos.
+Την πρώτη μέρα ήμουν πολύ αγχωμένη. | Den første dagen var jeg veldig nervøs.
+Ήρθα στη δουλειά μισή ώρα νωρίτερα, για να μην αργήσω. | Jeg kom på jobb en halvtime tidligere, for ikke å komme for sent.
+Η διευθύντρια με σύστησε σε όλους τους συναδέλφους. | Sjefen presenterte meg for alle kollegene.
+Όλοι ήταν πολύ φιλικοί και με βοήθησαν πολύ. | Alle var veldig vennlige og hjalp meg mye.
+Δουλεύω στη ρεσεψιόν, οπότε μιλάω με πολλούς τουρίστες. | Jeg jobber i resepsjonen, så jeg snakker med mange turister.
+Μιλάω αγγλικά, ελληνικά και, φυσικά, νορβηγικά. | Jeg snakker engelsk, gresk og selvfølgelig norsk.
+Όταν έρχονται Νορβηγοί, χαίρονται πολύ που μπορούν να μιλήσουν τη γλώσσα τους. | Når det kommer nordmenn, blir de veldig glade for at de kan snakke sitt eget språk.
+Στο τέλος της μέρας ήμουν κουρασμένη αλλά ευχαριστημένη. | På slutten av dagen var jeg sliten, men fornøyd.
+Νομίζω ότι θα μου αρέσει πολύ εδώ. | Jeg tror jeg kommer til å trives veldig godt her.
+`},
+{id:'tekst-kreta', text:true, no:'Lesetekst: Somrene på Kreta (B1)', el:'Τα καλοκαίρια στην Κρήτη', w:`
+Όταν ήμουν μικρός, περνούσα κάθε καλοκαίρι στο χωριό του παππού μου στην Κρήτη. | Da jeg var liten, tilbrakte jeg hver sommer i landsbyen til bestefaren min på Kreta.
+Ξυπνούσαμε νωρίς, γιατί αργότερα έκανε πολλή ζέστη. | Vi våknet tidlig, for senere på dagen ble det veldig varmt.
+Ο παππούς είχε ελιές και ένα μικρό αμπέλι. | Bestefar hadde oliventrær og en liten vinmark.
+Τα πρωινά τον βοηθούσα στα χωράφια. | Om morgenen hjalp jeg ham på åkrene.
+Το μεσημέρι η γιαγιά μαγείρευε και τρώγαμε όλοι μαζί κάτω από μια μεγάλη μουριά. | Midt på dagen lagde bestemor mat, og vi spiste alle sammen under et stort morbærtre.
+Μετά κοιμόμασταν λίγο, γιατί κανείς δεν δούλευε με τέτοια ζέστη. | Etterpå sov vi litt, for ingen jobbet i en slik varme.
+Το απόγευμα πηγαίναμε στη θάλασσα με τα ξαδέρφια μου. | Om ettermiddagen dro vi til sjøen med søskenbarna mine.
+Τα βράδια καθόμασταν στην αυλή και οι μεγάλοι έλεγαν ιστορίες. | Om kveldene satt vi i gården, og de voksne fortalte historier.
+Ο παππούς πέθανε πριν από χρόνια, αλλά ακόμα θυμάμαι εκείνα τα καλοκαίρια. | Bestefar døde for mange år siden, men jeg husker fortsatt de somrene.
+`},
+{id:'tekst-nyheter', text:true, no:'Lesetekst: Nyheter – hetebølge (B1)', el:'Καύσωνας στην Ελλάδα', w:`
+Αυτή την εβδομάδα η Ελλάδα έχει καύσωνα. | Denne uka er det hetebølge i Hellas.
+Η θερμοκρασία θα φτάσει τους σαράντα βαθμούς σε πολλές περιοχές. | Temperaturen kommer til å nå førti grader mange steder.
+Οι γιατροί συμβουλεύουν τον κόσμο να μη βγαίνει έξω το μεσημέρι. | Legene råder folk til ikke å gå ut midt på dagen.
+Πρέπει να πίνουμε πολύ νερό και να φοράμε καπέλο. | Vi bør drikke mye vann og gå med hatt.
+Οι ηλικιωμένοι και τα μικρά παιδιά κινδυνεύουν περισσότερο. | Eldre og små barn er mest utsatt.
+Ο Δήμος Αθηναίων άνοιξε κλιματιζόμενες αίθουσες για όσους δεν έχουν κλιματιστικό. | Aten kommune har åpnet lokaler med klimaanlegg for dem som ikke har det selv.
+Λόγω του καύσωνα υπάρχει μεγάλος κίνδυνος για πυρκαγιές. | På grunn av hetebølgen er det stor fare for branner.
+Η πυροσβεστική ζητά από όλους να είναι πολύ προσεκτικοί. | Brannvesenet ber alle om å være svært forsiktige.
+Σύμφωνα με τους μετεωρολόγους, ο καιρός θα δροσίσει από την Κυριακή. | Ifølge meteorologene blir det kjøligere fra søndag.
 `}
 ];
