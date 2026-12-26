@@ -26,7 +26,7 @@ a{color:var(--acc)}
 .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;min-height:56px;padding:env(safe-area-inset-top) 8px 0;background:var(--acc);color:var(--acci)}
 .flag{flex:none;width:30px;height:20px;margin-left:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 .top h1{flex:1;margin:0;font-size:1.15rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
-.icon{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:1.6rem;cursor:pointer;text-decoration:none}
+.icon{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid rgba(255,255,255,.75);border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:1.6rem;cursor:pointer;text-decoration:none}
 main{max-width:640px;margin:0 auto;padding:16px 14px 24px}
 main:focus{outline:none}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -46,7 +46,7 @@ p{margin:0 0 10px}
 .hero{padding:6px 2px 14px}.hero .greet{display:flex;align-items:center;gap:8px;font-size:1.6rem;font-weight:700;margin:0}
 .stats{display:flex;text-align:center}.stats div{flex:1}.stats b{display:block;font-size:1.4rem}.stats span{font-size:.8rem;color:var(--mut)}
 .list{list-style:none;margin:0;padding:0}
-.li{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+.li{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;border:1.5px solid var(--acc)}
 .li>span:first-child{flex:1;min-width:0}.li b{display:block}.li small{color:var(--mut)}
 .prog{width:56px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;flex:none}.prog i{display:block;height:100%;background:var(--acc)}
 .tag{flex:none;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--acc)}
@@ -57,13 +57,13 @@ p{margin:0 0 10px}
 .no{display:block}
 .note{display:block;color:var(--mut);font-size:.9rem}
 .dot{flex:none;width:10px;height:10px;margin-top:12px;border-radius:50%;background:var(--line)}.dot.on{background:var(--good)}
-.spk{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:var(--acc);cursor:pointer}
+.spk{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--acc);border-radius:50%;background:var(--soft);color:var(--acc);cursor:pointer}
 .say-row{display:flex;align-items:center;justify-content:center;gap:10px}
 .big{font-size:1.45rem;font-weight:650;text-align:center;margin:6px 0;overflow-wrap:anywhere}
 .card hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .card .note{text-align:center}
 .opts{display:grid;gap:10px;margin-bottom:12px}
-.opt{min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.opt{min-height:52px;padding:10px 14px;border:1.5px solid var(--acc);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .opt.right{border-color:var(--good);background:var(--goodbg)}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .opt:disabled{cursor:default;opacity:1;color:var(--ink)}
@@ -80,7 +80,7 @@ p{margin:0 0 10px}
 .tr{display:block;color:var(--mut)}
 .set label{display:flex;align-items:center;gap:10px;min-height:44px}
 .set input[type=range]{flex:1}
-.inp{display:block;width:100%;min-height:52px;margin:0 0 10px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:1.2rem}
+.inp{display:block;width:100%;min-height:52px;margin:0 0 10px;padding:10px 14px;border:1.5px solid var(--acc);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:1.2rem}
 .say-row.left{justify-content:flex-start}
 textarea.inp{resize:vertical;font-size:1.05rem;line-height:1.5}
 .btn:disabled{opacity:.45;cursor:default}
@@ -127,7 +127,32 @@ const cardItems = [...topics, ...groups.filter(g => !g.text)].flatMap(t => t.ite
 const KEY = 'gresk:v1';
 const S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
 S.c = S.c || {}; S.g = S.g || {}; S.streak = S.streak || {d: 0, n: 0};
-S.set = Object.assign({dir: 'el', auto: true, rate: 0.85}, S.set);
+S.set = Object.assign({dir: 'el', auto: true, rate: 0.85, snd: true}, S.set);
+S.n = S.n || {}; // hvor mange ganger hvert spørsmål er besvart
+
+// Minst sett først: tilfeldig blant dem med like mange visninger.
+const seen = k => S.n[k] || 0;
+const mark = k => { if (k) S.n[k] = seen(k) + 1; };
+const leastSeen = (a, n, count = x => seen(x.k)) => shuffle(a.slice()).sort((x, y) => count(x) - count(y)).slice(0, n);
+const qkey = x => 'q:' + x.p;
+
+// Spill-lyder laget med Web Audio (ingen lydfiler). Av/på i innstillinger.
+let actx = null;
+function sfx(kind) {
+  if (!S.set.snd || !(window.AudioContext || window.webkitAudioContext)) return;
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === 'suspended') actx.resume();
+  const notes = {tap: [[660, 0, .04, .05]], right: [[660, 0, .12, .18], [990, .09, .2, .18]], wrong: [[220, 0, .25, .14, 'sawtooth']],
+    finish: [[523, 0, .15, .16], [659, .12, .15, .16], [784, .24, .15, .16], [1047, .36, .35, .16]]}[kind];
+  for (const [f, at, len, vol, type] of notes) {
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + at;
+    o.type = type || 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + len);
+  }
+}
+// Klikk-lyd på knapper og lenker; svarknapper i quiz får riktig/feil-lyd i stedet.
+document.addEventListener('click', e => { const el = e.target.closest('button, a, input[type=checkbox], input[type=radio]'); if (el && !el.matches('.opts:not(.exam) .opt')) sfx('tap'); }, true);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 const touch = () => { const t = today(); if (S.streak.d !== t) { S.streak.n = S.streak.d === t - 1 ? S.streak.n + 1 : 1; S.streak.d = t; } save(); };
@@ -275,7 +300,7 @@ function cards(list, title, backHref) {
     <div class="row" id="rate" hidden><button class="btn bad" id="no">Kunne ikke</button><button class="btn good" id="yes">Kunne</button></div>`;
     if (dir === 'el' && S.set.auto) say(it.el);
     const flip = () => { if (!$('#ans').hidden) return; $('#ans').hidden = false; $('#flip').hidden = true; $('#rate').hidden = false; $('#yes').focus(); if (dir === 'no' && S.set.auto) say(it.el); };
-    const rate = ok => { grade(it.k, ok); q.shift(); if (ok) { if (!missed.has(it.k)) right++; } else { missed.add(it.k); q.push(it); } next(); };
+    const rate = ok => { sfx(ok ? 'right' : 'wrong'); grade(it.k, ok); q.shift(); if (ok) { if (!missed.has(it.k)) right++; } else { missed.add(it.k); q.push(it); } next(); };
     $('#flip').onclick = flip; $('#yes').onclick = () => rate(true); $('#no').onclick = () => rate(false);
     onKey = e => { if (e.key === ' ' || e.key === 'Enter') { if ($('#ans').hidden) { e.preventDefault(); flip(); } } else if (!$('#ans').hidden && e.key === '1') rate(false); else if (!$('#ans').hidden && e.key === '2') rate(true); };
     $('#flip').focus();
@@ -283,7 +308,7 @@ function cards(list, title, backHref) {
   next();
 }
 function finish(msg, backHref, again) {
-  onKey = null;
+  onKey = null; sfx('finish');
   app.innerHTML = `<div class="box center"><h2>Ferdig!</h2><p>${esc(msg)}</p></div>${btn(backHref, 'Tilbake', 'primary')}<button class="btn" id="again">Én runde til</button>`;
   $('#again').onclick = again;
 }
@@ -305,6 +330,7 @@ function choice({qs, title, backHref, render, onDone}) {
     const pick = i => {
       if (bs[0].disabled) return;
       const ok = i === r.right; if (ok) score++;
+      mark(r.key); sfx(ok ? 'right' : 'wrong');
       bs.forEach((b, j) => { b.disabled = true; if (j === r.right) b.classList.add('right'); });
       if (!ok) bs[i].classList.add('wrong');
       touch();
@@ -322,7 +348,7 @@ function quizRoute(spec, listen) {
   const [kind, id] = spec.split(':'), all = kind === 'ord' ? topics : groups.filter(g => !g.text), src = all.find(t => t.id === id);
   if (!src) return notFound();
   const backHref = `#/${kind}/${id}`, wide = all.flatMap(t => t.items);
-  const qs = shuffle(src.items.slice()).slice(0, 10).map(it => ({it, toNo: listen || Math.random() < .5}));
+  const qs = leastSeen(src.items, 10).map(it => ({it, toNo: listen || Math.random() < .5}));
   choice({qs, title: `${listen ? 'Lytt' : 'Quiz'}: ${src.no}`, backHref,
     render({it, toNo}) {
       const opts = distract(it, src.items, wide);
@@ -331,7 +357,7 @@ function quizRoute(spec, listen) {
           : toNo ? `<div class="say-row">${spk(it.el)}<p class="big" lang="el">${esc(it.el)}</p></div><p class="muted center">Hva betyr dette?</p>` : `<p class="big">${esc(it.no)}</p><p class="muted center">Hva heter dette på gresk?</p>`,
         opts: opts.map(o => toNo ? o.no : o.el), right: opts.indexOf(it),
         feedback: `<div class="say-row">${spk(it.el)}<p><span lang="el"><b>${esc(it.el)}</b></span><br>${esc(it.no)}</p></div>${it.note ? `<p class="note">${mix(it.note)}</p>` : ''}`,
-        say0: toNo ? it.el : '', speak: toNo ? '' : it.el, force: listen,
+        say0: toNo ? it.el : '', speak: toNo ? '' : it.el, force: listen, key: it.k,
       };
     },
     onDone: score => finish(`Du fikk ${score} av ${qs.length} riktige.`, backHref, () => quizRoute(spec, listen)),
@@ -346,7 +372,7 @@ function exercise(id) {
       const opts = shuffle(x.opts.slice()), blank = x.p.includes('___'), greek = GR.test(x.p) && (blank || !/[a-zæøå]/i.test(x.p)), full = x.p.replace('___', x.r).replace(/\s*\([^)]*\)\s*$/, ''); // uten hintet i parentes
       return {
         prompt: `<p class="big"${greek ? ' lang="el"' : ''}>${esc(x.p).replace('___', '<span class="blank" aria-label="tomt felt">&nbsp;</span>')}</p>`,
-        opts, right: opts.indexOf(x.r),
+        opts, right: opts.indexOf(x.r), key: qkey(x),
         feedback: `${greek ? `<div class="say-row">${spk(full)}<p lang="el"><b>${esc(full)}</b></p></div>` : ''}${greek && blank ? '' : `<p>Riktig svar: <b>${mix(x.r)}</b></p>`}${x.no ? `<p>${esc(x.no)}</p>` : ''}${x.why ? `<p class="note">${mix(x.why)}</p>` : ''}`,
         speak: greek ? full : '',
       };
@@ -362,7 +388,7 @@ const KEYB = 'Du trenger gresk tastatur. iPhone: Innstillinger → Generelt → 
 function write(spec) {
   const [kind, id] = spec.split(':'), all = kind === 'ord' ? topics : groups.filter(g => !g.text), src = all.find(t => t.id === id);
   if (!src) return notFound();
-  const backHref = `#/${kind}/${id}`, qs = shuffle(src.items.slice()).slice(0, 10);
+  const backHref = `#/${kind}/${id}`, qs = leastSeen(src.items, 10);
   setTitle(`Skriv: ${src.no}`);
   let n = 0, score = 0;
   const ask = () => {
@@ -376,6 +402,7 @@ function write(spec) {
       const v = norm($('#in').value); if ($('#in').readOnly || !v) return;
       const ok = ans.some(a => norm(a) === v), near = !ok && ans.some(a => bare(norm(a)) === bare(v));
       if (ok) score++;
+      mark(it.k); sfx(ok ? 'right' : 'wrong');
       $('#in').readOnly = true; $('#f button').hidden = true; touch();
       $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><p><b>${ok ? 'Riktig!' : near ? 'Nesten – sjekk aksenten.' : 'Ikke helt.'}</b></p><div class="say-row left">${spk(it.el)}<p><span lang="el"><b>${esc(it.el)}</b></span><br>${esc(it.no)}</p></div>${it.note ? `<p class="note">${mix(it.note)}</p>` : ''}</div><button class="btn primary" id="next">${n + 1 < qs.length ? 'Neste' : 'Se resultat'}</button>`;
       if (S.set.auto) say(it.el);
@@ -388,27 +415,28 @@ function write(spec) {
 
 // Prøveeksamen: tilfeldige oppgaver fra hele appen, ingen fasit underveis, poeng og feilliste til slutt.
 const pick = (a, n) => shuffle(a.slice()).slice(0, n);
+const avgSeen = g => g.q.reduce((s, x) => s + seen(qkey(x)), 0) / g.q.length;
 const karakter = p => p >= 90 ? 6 : p >= 75 ? 5 : p >= 60 ? 4 : p >= 45 ? 3 : p >= 30 ? 2 : 1;
 const SCALE = [[6, '90–100 %'], [5, '75–89 %'], [4, '60–74 %'], [3, '45–59 %'], [2, '30–44 %'], [1, 'under 30 %']];
 const pts = n => String(n).replace('.', ',');
 function buildExam() {
   const phr = groups.filter(g => !g.text).flatMap(g => g.items), words = topics.flatMap(t => t.items), qs = [];
-  const mc = (sec, it, listen, pool) => { const o = distract(it, pool); return {sec, opts: o.map(x => listen ? x.no : x.el), right: o.indexOf(it), say: listen ? it.el : '',
+  const mc = (sec, it, listen, pool) => { const o = distract(it, pool); return {sec, key: it.k, opts: o.map(x => listen ? x.no : x.el), right: o.indexOf(it), say: listen ? it.el : '',
     html: listen ? `<div class="say-row">${spk(it.el)}</div><p class="muted center">Lytt. Hva betyr dette?</p>` : `<p class="big">${esc(it.no)}</p><p class="muted center">Hva heter dette på gresk?</p>`,
     text: listen ? 'Lytt: hva betyr dette?' : `Hva heter «${it.no}» på gresk?`, ans: listen ? it.no : it.el, expl: `${it.el} = ${it.no}${it.note ? ` (${it.note})` : ''}`}; };
-  for (const it of pick(phr, 6)) qs.push(mc('Lytting', it, true, phr));
-  for (const g of pick(groups.filter(g => g.q.length), 2)) for (const x of g.q) {
+  for (const it of leastSeen(phr, 6)) qs.push(mc('Lytting', it, true, phr));
+  for (const g of leastSeen(groups.filter(g => g.q.length), 2, avgSeen)) for (const x of g.q) {
     const o = shuffle(x.opts.slice());
     qs.push({sec: 'Lesing', opts: o, right: o.indexOf(x.r), html: `<div class="box text read" lang="el">${g.items.map(i => `<p>${esc(i.el)}</p>`).join('')}</div><p class="big" lang="el">${esc(x.p)}</p>`,
-      text: `${g.el}: ${x.p}`, ans: x.r, expl: [x.no, x.why].filter(Boolean).join(' ')});
+      text: `${g.el}: ${x.p}`, ans: x.r, key: qkey(x), expl: [x.no, x.why].filter(Boolean).join(' ')});
   }
-  for (const it of pick(words, 6)) qs.push(mc('Ordforråd', it, false, words));
-  for (const x of pick(units.filter(u => u.id !== 'alfabet').flatMap(u => u.q), 8)) {
+  for (const it of leastSeen(words, 6)) qs.push(mc('Ordforråd', it, false, words));
+  for (const x of leastSeen(units.filter(u => u.id !== 'alfabet').flatMap(u => u.q), 8, x => seen(qkey(x)))) {
     const o = shuffle(x.opts.slice()), gr = GR.test(x.p) && x.p.includes('___');
     qs.push({sec: 'Grammatikk', opts: o, right: o.indexOf(x.r), html: `<p class="big"${gr ? ' lang="el"' : ''}>${esc(x.p).replace('___', '<span class="blank" aria-label="tomt felt">&nbsp;</span>')}</p>`,
-      text: x.p, ans: x.r, expl: [x.no, x.why].filter(Boolean).join(' – ')});
+      text: x.p, ans: x.r, key: qkey(x), expl: [x.no, x.why].filter(Boolean).join(' – ')});
   }
-  for (const it of [...pick(words, 3), ...pick(phr, 2)]) qs.push({sec: 'Skriving', answers: it.el.split('/').map(speakable),
+  for (const it of [...leastSeen(words, 3), ...leastSeen(phr, 2)]) qs.push({sec: 'Skriving', key: it.k, answers: it.el.split('/').map(speakable),
     html: `<p class="big">${esc(it.no)}</p><p class="muted center">Skriv på gresk, med aksent${/^(ο|η|το|οι|τα) /.test(it.el) ? ' og artikkel' : ''}.</p>`,
     text: `Skriv på gresk: «${it.no}»`, ans: it.el, expl: it.note || ''});
   return qs;
@@ -432,7 +460,7 @@ function examRun() {
     if (n === qs.length) return examWrite(qs, t0, secs.length + 1);
     const q = qs[n];
     app.innerHTML = `<p class="muted center">Del ${secs.indexOf(q.sec) + 1} av ${secs.length + 1}: ${q.sec} · oppgave ${n + 1} av ${qs.length}</p><div class="card">${q.html}</div>
-    ${q.opts ? `<div class="opts">${q.opts.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="false"${GR.test(o) ? ' lang="el"' : ''}>${esc(o)}</button>`).join('')}</div>`
+    ${q.opts ? `<div class="opts exam">${q.opts.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="false"${GR.test(o) ? ' lang="el"' : ''}>${esc(o)}</button>`).join('')}</div>`
       : '<input id="in" class="inp" lang="el" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Svar på gresk">'}
     <button class="btn primary" id="next" disabled>Neste</button>`;
     let sel = -1;
@@ -445,7 +473,7 @@ function examRun() {
         q.pts = q.answers.some(a => norm(a) === v) ? 1 : q.answers.some(a => bare(norm(a)) === bare(v)) ? 0.5 : 0;
         if (q.pts === 0.5) q.expl = `Bare aksenten var feil, så du fikk ½ poeng. ${q.expl}`.trim();
       }
-      n++; show(); window.scrollTo(0, 0);
+      mark(q.key); n++; show(); window.scrollTo(0, 0);
     };
     if (q.say) say(q.say);
   };
@@ -462,7 +490,7 @@ function examWrite(qs, t0, part) {
 }
 function examResult(qs, t0, task, mine, nw) {
   const max = qs.length, got = qs.reduce((s, q) => s + q.pts, 0), pct = Math.round(got / max * 100), k = karakter(pct), min = Math.max(1, Math.round((Date.now() - t0) / 6e4));
-  S.exam = [{d: new Date().toLocaleDateString('nb-NO'), p: pct, k}, ...(S.exam || [])].slice(0, 10); touch();
+  S.exam = [{d: new Date().toLocaleDateString('nb-NO'), p: pct, k}, ...(S.exam || [])].slice(0, 10); touch(); sfx('finish');
   const secs = [...new Set(qs.map(q => q.sec))], wrong = qs.filter(q => q.pts < 1);
   setTitle('Resultat');
   app.innerHTML = `<div class="box center"><h2>Karakter ${k}</h2><p>${pts(got)} av ${max} poeng (${pct} %) · ${min} min</p><p class="muted">Omtrentlig karakter etter skalaen nederst. På den ekte eksamenen setter sensor karakteren.</p></div>
@@ -525,6 +553,10 @@ function settings() {
     <label for="rate">Hastighet</label><div class="row"><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.set.rate}" aria-label="Talehastighet"><button class="btn" id="try" style="flex:0 0 auto;width:auto;margin:0">Prøv</button></div>
     <p class="muted" id="vs">${!has ? 'Denne nettleseren kan ikke lese opp tekst.' : 'Ser etter gresk stemme …'}</p>
   </div>
+  <div class="box set"><h2>Lyd</h2>
+    <label><input type="checkbox" id="snd"${S.set.snd ? ' checked' : ''}> Lyder når du trykker og svarer</label>
+    <p class="muted">Lydene følger lydinnstillingen på telefonen. På iPhone høres de ikke når lydløs-bryteren er på.</p>
+  </div>
   <div class="box"><h2>Legg appen på hjemskjermen</h2>
     <p><b>iPhone:</b> Åpne siden i Safari, trykk Del-knappen og velg «Legg til på Hjem-skjerm».</p>
     <p><b>Android:</b> Åpne siden i Chrome, trykk menyen ⋮ og velg «Installer app» eller «Legg til på startskjermen».</p>
@@ -534,9 +566,10 @@ function settings() {
   <p class="muted center">${topics.reduce((n, t) => n + t.items.length, 0)} ord · ${groups.filter(g => !g.text).reduce((n, g) => n + g.items.length, 0)} fraser · ${groups.filter(g => g.text).length} lesetekster · ${units.length} grammatikkapitler med ${units.reduce((n, u) => n + u.q.length, 0)} oppgaver</p>`;
   app.querySelectorAll('[name=dir]').forEach(r => r.onchange = () => { S.set.dir = r.value; save(); });
   $('#auto').onchange = e => { S.set.auto = e.target.checked; save(); };
+  $('#snd').onchange = e => { S.set.snd = e.target.checked; save(); if (S.set.snd) sfx('right'); };
   $('#rate').onchange = e => { S.set.rate = +e.target.value; save(); };
   $('#try').onclick = () => say('Καλημέρα! Τι κάνεις;');
-  $('#reset').onclick = () => { if (confirm('Vil du slette all fremgang? Dette kan ikke angres.')) { S.c = {}; S.g = {}; S.exam = []; S.streak = {d: 0, n: 0}; save(); location.hash = '#/'; } };
+  $('#reset').onclick = () => { if (confirm('Vil du slette all fremgang? Dette kan ikke angres.')) { S.c = {}; S.g = {}; S.n = {}; S.exam = []; S.streak = {d: 0, n: 0}; save(); location.hash = '#/'; } };
   if (has) setTimeout(() => { pickVoice(); $('#vs') && ($('#vs').textContent = voice ? `Gresk stemme: ${voice.name}` : 'Fant ingen gresk stemme på enheten. iPhone: Innstillinger → Tilgjengelighet → Opplest innhold → Stemmer → Gresk. Android: Innstillinger → Tekst til tale → installer gresk.'); }, 400);
 }
 
